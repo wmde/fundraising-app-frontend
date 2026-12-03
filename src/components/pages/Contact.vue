@@ -4,6 +4,14 @@
 			<h1>{{ $t( 'contact_form_title' ) }}</h1>
 		</template>
 		<template #content>
+			<p>Unser Kontaktformular ist vorübergehend nicht verfügbar. Bitte versuchen Sie es zu einem späteren Zeitpunkt erneut.</p>
+		</template>
+	</ContentCard>
+	<ContentCard v-if="false">
+		<template #heading>
+			<h1>{{ $t( 'contact_form_title' ) }}</h1>
+		</template>
+		<template #content>
 			<ErrorSummary
 				id="server-error-summary"
 				:is-visible="showServerErrorSummary"
