@@ -27,6 +27,7 @@ describe( 'Contact.vue', () => {
 				initialFormData,
 				validationPatterns: contactFormValidationPatterns,
 				errors,
+				contactEmail: 'spenden@wikimedia.de.test',
 			},
 			global: {
 				provide: {

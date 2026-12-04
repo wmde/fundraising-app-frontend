@@ -4,7 +4,8 @@
 			<h1>{{ $t( 'contact_form_title' ) }}</h1>
 		</template>
 		<template #content>
-			<p>Unser Kontaktformular ist vorübergehend nicht verfügbar. Bitte versuchen Sie es zu einem späteren Zeitpunkt erneut.</p>
+			<p lang="de">Unser Kontaktformular ist vorübergehend nicht verfügbar. Sie erreichen uns weiterhin per E-Mail unter {{ contactEmail }}.</p>
+			<p lang="en">Our contact form is temporarily unavailable. You can still reach us by email at {{ contactEmail }}.</p>
 		</template>
 	</ContentCard>
 	<ContentCard v-if="false">
@@ -171,6 +172,7 @@ interface Props {
 	initialFormData?: ContactInitialFormData;
 	errors?: Record<string, string>;
 	validationPatterns: ContactFormValidation;
+	contactEmail: string;
 }
 
 const props = defineProps<Props>();
