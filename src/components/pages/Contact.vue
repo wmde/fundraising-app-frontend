@@ -4,8 +4,7 @@
 			<h1>{{ $t( 'contact_form_title' ) }}</h1>
 		</template>
 		<template #content>
-			<p lang="de">Unser Kontaktformular ist vorübergehend nicht verfügbar. Sie erreichen uns weiterhin per E-Mail unter {{ contactEmail }}.</p>
-			<p lang="en">Our contact form is temporarily unavailable. You can still reach us by email at {{ contactEmail }}.</p>
+			<p>{{  $t( 'contact_form_disabled', { contactEmail } ) }}</p>
 		</template>
 	</ContentCard>
 	<ContentCard v-if="false">
