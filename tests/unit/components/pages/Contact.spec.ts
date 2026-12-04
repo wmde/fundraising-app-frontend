@@ -27,6 +27,7 @@ describe( 'Contact.vue', () => {
 				initialFormData,
 				validationPatterns: contactFormValidationPatterns,
 				errors,
+				contactEmail: 'spenden@wikimedia.de.test',
 			},
 			global: {
 				provide: {
@@ -153,5 +154,35 @@ describe( 'Contact.vue', () => {
 		await wrapper.find( '#laika-contact' ).trigger( 'submit' );
 
 		expect( wrapper.find( '#server-error-summary' ).exists() ).toBeFalsy();
+	} );
+
+	it( 'Shows message with email address if disabled', async () => {
+		const translateMock = vi.fn( ( key ) => key );
+		const contactEmail = 'spenden@wikimedia.de.test';
+		const wrapper = mount( Contact, {
+			props: {
+				contactCategories: {},
+				cancellationReasons: {},
+				initialFormData: null,
+				validationPatterns: contactFormValidationPatterns,
+				errors: null,
+				contactEmail,
+				contactEnabled: false,
+			},
+			global: {
+				mocks: {
+					$t: translateMock,
+				},
+				provide: {
+					trackFieldInteraction: vi.fn(),
+				},
+			},
+			attachTo: document.body,
+		} );
+
+		expect( wrapper.find( 'form' ).exists() ).toBe( false );
+		expect( wrapper.find( 'p' ).text() ).toBe( 'contact_form_disabled' );
+		expect( wrapper.find( 'h1' ).text() ).toBe( 'contact_form_title' );
+		expect( translateMock ).toHaveBeenCalledWith( 'contact_form_disabled', { contactEmail } );
 	} );
 } );
