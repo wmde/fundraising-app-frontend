@@ -16,6 +16,7 @@ interface ContactFormModel {
 	cancellation_reasons: Record<string, string>;
 	errors: string[];
 	contact_email: string;
+	contact_enabled: boolean;
 }
 
 const PAGE_IDENTIFIER = 'contact-form';
@@ -40,6 +41,7 @@ createVueApp(
 			initialFormData: pageData.applicationVars.submitted_form_data,
 			validationPatterns: pageData.applicationVars.contactFormValidationPatterns,
 			contactEmail: pageData.applicationVars.contact_email,
+			contactEnabled: pageData.applicationVars.contact_enabled,
 		},
 	}
 ).mount( '#app' );
