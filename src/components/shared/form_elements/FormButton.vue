@@ -27,6 +27,7 @@ withDefaults( defineProps<Props>(), {
 
 <style lang="scss">
 @use '@src/scss/settings/forms';
+@use '@src/scss/settings/breakpoints';
 @use '@src/scss/settings/colors';
 @use '@src/scss/settings/global';
 @use 'sass:color';
@@ -47,7 +48,7 @@ $hover-color: color.adjust( colors.$primary, $lightness: -5% );
 	font-weight: 700;
 	text-align: center;
 	height: 54px;
-	width: 240px;
+	width: 100%;
 	cursor: pointer;
 	transition: background-color 200ms global.$easing, color 200ms global.$easing;
 	text-decoration: none;
@@ -92,6 +93,12 @@ $hover-color: color.adjust( colors.$primary, $lightness: -5% );
 			border-width: 4px;
 			border-color: colors.$white transparent transparent transparent;
 		}
+	}
+}
+
+@media ( min-width: breakpoints.$tablet ) {
+	.form-button {
+		width: 240px;
 	}
 }
 
