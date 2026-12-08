@@ -15,7 +15,8 @@ function newMinimalStore( overrides: Object ): AddressState {
 	return Object.assign(
 		{
 			serverSideValidationCount: 0,
-			addressType: AddressTypeModel.PERSON,
+			isAnonymous: false,
+			isCompany: false,
 			newsletter: false,
 			receipt: false,
 			requiredFields: REQUIRED_FIELDS,
@@ -42,7 +43,6 @@ function newMinimalStore( overrides: Object ): AddressState {
 				city: Validity.INCOMPLETE,
 				country: Validity.VALID,
 				email: Validity.INCOMPLETE,
-				addressType: Validity.VALID,
 			},
 		},
 		overrides
@@ -52,13 +52,15 @@ function newMinimalStore( overrides: Object ): AddressState {
 describe( 'Address', () => {
 
 	describe( 'Getters/invalidFields', () => {
-		const requiredFields = REQUIRED_FIELDS[ AddressTypeModel.PERSON ];
+		const requiredFields = REQUIRED_FIELDS.person;
 
 		it( 'does not return non-required fields as invalid when they are not set', () => {
-			const expectedInvalidFields = requiredFields.filter( e => e !== 'addressType' );
+			const expectedInvalidFields = requiredFields.filter( e => e !== 'isAnonymous' );
 			expect( getters.invalidFields(
 				newMinimalStore( {
-					addressType: AddressTypeModel.PERSON,
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
 					validity: {
 						addressType: Validity.VALID,
 						salutation: Validity.INVALID,
@@ -81,6 +83,9 @@ describe( 'Address', () => {
 		it( 'returns an array of all invalid and incomplete fields', () => {
 			expect( getters.invalidFields(
 				newMinimalStore( {
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
 					validity: {
 						street: Validity.INVALID,
 						postcode: Validity.INVALID,
@@ -120,42 +125,56 @@ describe( 'Address', () => {
 
 	describe( 'Getters/addressType', () => {
 
-		it( 'returns address type from the store', () => {
+		it( 'returns address type for anonymous', () => {
 			expect( getters.addressType(
 				newMinimalStore( {
-					addressType: AddressTypeModel.COMPANY,
+					isAnonymous: true,
+					receipt: true,
+					isCompany: false,
 				} ),
 				null,
 				null,
 				null
-			) ).toBe( AddressTypeModel.COMPANY );
-		} );
-	} );
-
-	describe( 'Getters/addressTypeIsNotAnon', () => {
-
-		it( 'returns true for address types person and company', () => {
-			const addressType: AddressTypeModel = AddressTypeModel.COMPANY;
-			expect( getters.addressTypeIsNotAnon(
-				newMinimalStore( {
-					addressType: AddressTypeModel.COMPANY,
-				} ),
-				{ addressType },
-				null,
-				null
-			) ).toBe( true );
+			) ).toBe( 'anonym' );
 		} );
 
-		it( 'returns false for anon users', () => {
-			const addressType: AddressTypeModel = AddressTypeModel.ANON;
-			expect( getters.addressTypeIsNotAnon(
+		it( 'returns address type for email', () => {
+			expect( getters.addressType(
 				newMinimalStore( {
-					addressType: AddressTypeModel.ANON,
+					isAnonymous: false,
+					receipt: false,
+					isCompany: false,
 				} ),
-				{ addressType },
+				null,
 				null,
 				null
-			) ).toBe( false );
+			) ).toBe( 'email' );
+		} );
+
+		it( 'returns address type for person', () => {
+			expect( getters.addressType(
+				newMinimalStore( {
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
+				} ),
+				null,
+				null,
+				null
+			) ).toBe( 'person' );
+		} );
+
+		it( 'returns address type for company', () => {
+			expect( getters.addressType(
+				newMinimalStore( {
+					isAnonymous: false,
+					receipt: true,
+					isCompany: true,
+				} ),
+				null,
+				null,
+				null
+			) ).toBe( 'company_with_contact' );
 		} );
 	} );
 
@@ -164,7 +183,9 @@ describe( 'Address', () => {
 		it( 'returns company name when address type is company', () => {
 			expect( getters.fullName(
 				newMinimalStore( {
-					addressType: AddressTypeModel.COMPANY,
+					isAnonymous: false,
+					receipt: true,
+					isCompany: true,
 					values: {
 						companyName: 'Testmedia Deutschland',
 					},
@@ -178,7 +199,9 @@ describe( 'Address', () => {
 		it( 'returns full name and title when address type is person', () => {
 			expect( getters.fullName(
 				newMinimalStore( {
-					addressType: AddressTypeModel.PERSON,
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
 					values: {
 						firstName: 'Testina',
 						lastName: 'Testingson',
@@ -194,7 +217,9 @@ describe( 'Address', () => {
 		it( 'returns only first and last name when title is not chosen', () => {
 			expect( getters.fullName(
 				newMinimalStore( {
-					addressType: AddressTypeModel.PERSON,
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
 					values: {
 						firstName: 'Testina',
 						lastName: 'Testingson',
@@ -205,94 +230,6 @@ describe( 'Address', () => {
 				null,
 				null
 			) ).toBe( 'Testina Testingson' );
-		} );
-	} );
-
-	describe( 'Getters/willGetReceipt', () => {
-		it( 'will return true when non anonymous user demands receipt', () => {
-			expect( getters.willGetReceipt(
-				newMinimalStore( {
-					receipt: true,
-				} ),
-				{ addressTypeIsNeitherAnonNorEmail: true },
-				null,
-				null
-			) ).toBe( true );
-		} );
-
-		it( 'will return false for anonymous users', () => {
-			expect( getters.willGetReceipt(
-				newMinimalStore( {
-					receipt: false,
-				} ),
-				{ addressTypeIsNeitherAnonNorEmail: false },
-				null,
-				null
-			) ).toBe( false );
-
-			expect( getters.willGetReceipt(
-				newMinimalStore( {
-					receipt: true,
-				} ),
-				{ addressTypeIsNeitherAnonNorEmail: false },
-				null,
-				null
-			) ).toBe( false );
-		} );
-
-		it( 'will return false when non anonymous user declines receipt', () => {
-			expect( getters.willGetReceipt(
-				newMinimalStore( {
-					receipt: false,
-				} ),
-				{ addressTypeIsNeitherAnonNorEmail: true },
-				null,
-				null
-			) ).toBe( false );
-		} );
-	} );
-
-	describe( 'Getters/willGetNewsletter', () => {
-		it( 'will return true when non anonymous user demands newsletter', () => {
-			expect( getters.willGetNewsletter(
-				newMinimalStore( {
-					newsletter: true,
-				} ),
-				{ addressTypeIsNotAnon: true },
-				null,
-				null
-			) ).toBe( true );
-		} );
-
-		it( 'will return false when non anonymous user declines newsletter', () => {
-			expect( getters.willGetNewsletter(
-				newMinimalStore( {
-					newsletter: false,
-				} ),
-				{ addressTypeIsNotAnon: true },
-				null,
-				null
-			) ).toBe( false );
-		} );
-
-		it( 'will return false for anonymous users', () => {
-			expect( getters.willGetNewsletter(
-				newMinimalStore( {
-					newsletter: true,
-				} ),
-				{ addressTypeIsNotAnon: false },
-				null,
-				null
-			) ).toBe( false );
-
-			expect( getters.willGetNewsletter(
-				newMinimalStore( {
-					newsletter: false,
-				} ),
-				{ addressTypeIsNotAnon: false },
-				null,
-				null
-			) ).toBe( false );
 		} );
 	} );
 
@@ -455,19 +392,6 @@ describe( 'Address', () => {
 		} );
 	} );
 
-	describe( 'Actions/setAddressType', () => {
-		it( 'commits to mutation [SET_ADDRESS_TYPE] with the chosen type', () => {
-			const commit = vi.fn(),
-				action = actions.setAddressType as any,
-				type = AddressTypeModel.COMPANY;
-			action( { commit, getters }, type );
-			expect( commit ).toBeCalledWith(
-				'SET_ADDRESS_TYPE',
-				type
-			);
-		} );
-	} );
-
 	describe( 'Actions/setReceiptChoice', () => {
 		it( 'commits to mutation [SET_RECEIPT] with the entered choice', () => {
 			const commit = vi.fn(),
@@ -476,6 +400,32 @@ describe( 'Address', () => {
 			action( { commit }, choice );
 			expect( commit ).toBeCalledWith(
 				'SET_RECEIPT',
+				choice
+			);
+		} );
+	} );
+
+	describe( 'Actions/setIsAnonymous', () => {
+		it( 'commits to mutation [SET_IS_ANONYMOUS] with the entered choice', () => {
+			const commit = vi.fn(),
+				action = actions.setIsAnonymous as any,
+				choice = true;
+			action( { commit }, choice );
+			expect( commit ).toBeCalledWith(
+				'SET_IS_ANONYMOUS',
+				choice
+			);
+		} );
+	} );
+
+	describe( 'Actions/setIsCompany', () => {
+		it( 'commits to mutation [SET_IS_COMPANY] with the entered choice', () => {
+			const commit = vi.fn(),
+				action = actions.setIsCompany as any,
+				choice = true;
+			action( { commit }, choice );
+			expect( commit ).toBeCalledWith(
+				'SET_IS_COMPANY',
 				choice
 			);
 		} );
@@ -640,7 +590,11 @@ describe( 'Address', () => {
 		} );
 
 		it( 'sets validity to invalid for the appropriate form fields according to the response from the server', () => {
-			const store = newMinimalStore( {} ),
+			const store = newMinimalStore( {
+					isAnonymous: false,
+					receipt: true,
+					isCompany: false,
+				} ),
 				resp = {
 					status: 'ERR',
 					messages: {
@@ -694,14 +648,6 @@ describe( 'Address', () => {
 			expect( store.validity.email ).toStrictEqual( Validity.INVALID );
 		} );
 
-	} );
-
-	describe( 'Mutations/SET_ADDRESS_TYPE', () => {
-		it( 'sets address type', () => {
-			const store = newMinimalStore( {} );
-			mutations.SET_ADDRESS_TYPE( store, AddressTypeModel.COMPANY );
-			expect( store.addressType ).toBe( AddressTypeModel.COMPANY );
-		} );
 	} );
 
 	describe( 'Mutations/SET_ADDRESS_FIELDS', () => {
@@ -763,6 +709,24 @@ describe( 'Address', () => {
 			const choice = true;
 			mutations.SET_NEWSLETTER( store, choice );
 			expect( store.newsletter ).toBe( choice );
+		} );
+	} );
+
+	describe( 'Mutations/SET_IS_ANONYMOUS', () => {
+		it( 'sets anonymous choice', () => {
+			const store = newMinimalStore( {} );
+			const choice = true;
+			mutations.SET_IS_ANONYMOUS( store, choice );
+			expect( store.isAnonymous ).toBe( choice );
+		} );
+	} );
+
+	describe( 'Mutations/SET_IS_COMPANY', () => {
+		it( 'sets company choice', () => {
+			const store = newMinimalStore( {} );
+			const choice = true;
+			mutations.SET_IS_COMPANY( store, choice );
+			expect( store.isCompany ).toBe( choice );
 		} );
 	} );
 
