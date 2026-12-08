@@ -1,6 +1,27 @@
 <template>
 	<footer class="footer-wrapper is-hidden-print">
 		<div class="content-wrapper footer">
+
+			<div class="footer-contact flow">
+				<div class="flow">
+					<h2>{{ $t( 'contact_sidebar_title' ) }}</h2>
+					<p v-html="$t( 'sidebar_getintouch_mixed' )"/>
+				</div>
+
+				<div>
+					<IconText :is-small-heading="true">
+						<template #icon><BankIcon class="highlighted-icon"/></template>
+						<template #content>
+							<h2>
+								<span class="highlighted-content-text">{{ $t('bank_data_title_new_prefix') }}</span>
+								{{ $t('bank_data_title') }}
+							</h2>
+						</template>
+					</IconText>
+					<BankData/>
+				</div>
+			</div>
+
 			<div class="sidebar" data-direction="rtl">
 				<div class="footer-left">
 					<div class="footer-logo">
@@ -29,6 +50,9 @@
 <script setup lang="ts">
 import { inject } from 'vue';
 import { QUERY_STRING_INJECTION_KEY } from '@src/util/createCampaignQueryString';
+import IconText from '@src/components/patterns/IconText.vue';
+import BankIcon from '@src/components/shared/icons/BankIcon.vue';
+import BankData from '@src/components/shared/BankData.vue';
 
 interface Props {
 	assetsPath: string;
@@ -64,11 +88,7 @@ const footerMenu = [
 
 	&-wrapper {
 		background: colors.$footer;
-		margin-top: 16px;
-
-		@include breakpoints.tablet-up {
-			margin-top: 32px;
-		}
+		margin-top: 64px;
 	}
 
 	&-left {
@@ -118,6 +138,37 @@ const footerMenu = [
 				}
 			}
 		}
+	}
+
+	.footer-contact {
+		margin-bottom: map.get( units.$spacing, 'large' );
+
+		a {
+			color: colors.$black;
+		}
+
+		.switcher {
+			--switcher-target-container-width: 36rem;
+		}
+
+		.highlighted-content-text {
+			color: colors.$black;
+		}
+
+		.highlighted-icon {
+			--icon-color: #000000;
+		}
+	}
+
+	.bank-data-list {
+		list-style-type: none;
+		padding-left: 0;
+	}
+}
+
+@media ( min-width: 770px ) {
+	.footer-contact {
+		display: none;
 	}
 }
 </style>
