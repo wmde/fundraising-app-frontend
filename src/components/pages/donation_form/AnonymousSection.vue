@@ -33,6 +33,24 @@
 					</Tooltip>
 				</template>
 			</RadioField>
+
+			<Callout :is-borderless="true" class="flow" v-if="isAnonymous">
+				<p>{{ $t( 'donation_form_is_anonymous_callout_text' ) }}</p>
+				<div class="icon-text">
+					<div class="icon-text__icon" aria-hidden="true"><CancelIcon class="highlighted-content-text"/></div>
+					<p>
+						<strong>{{ $t( 'donation_form_is_anonymous_callout_item_1_title' ) }}</strong><br>
+						{{ $t( 'donation_form_is_anonymous_callout_item_1_content' ) }}
+					</p>
+				</div>
+				<div class="icon-text">
+					<div class="icon-text__icon" aria-hidden="true"><CancelIcon class="highlighted-content-text"/></div>
+					<p>
+						<strong>{{ $t( 'donation_form_is_anonymous_callout_item_2_title' ) }}</strong><br>
+						{{ $t( 'donation_form_is_anonymous_callout_item_2_content' ) }}
+					</p>
+				</div>
+			</Callout>
 		</template>
 	</ContentCard>
 </template>
@@ -45,6 +63,8 @@ import { useStore } from 'vuex';
 import { computed } from 'vue';
 import { Validity } from '@src/view_models/Validity';
 import Tooltip from '@src/components/patterns/Tooltip.vue';
+import Callout from '@src/components/patterns/Callout.vue';
+import CancelIcon from '@src/components/shared/icons/CancelIcon.vue';
 
 const store = useStore();
 
