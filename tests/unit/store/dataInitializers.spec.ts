@@ -24,7 +24,7 @@ describe( 'createInitialDonationAddressValues', () => {
 		const addressType = 'anonym';
 
 		const dataPersister = new FakeDataPersister( [ firstName, lastName ] );
-		const values = createInitialDonationAddressValues( dataPersister, { addressType: addressType } );
+		const values = createInitialDonationAddressValues( dataPersister, { addressType: addressType, isCompany: false } );
 
 		const firstNameValue = values.fields.find( field => field.name === firstName.key );
 		const lastNameValue = values.fields.find( field => field.name === lastName.key );
@@ -33,36 +33,8 @@ describe( 'createInitialDonationAddressValues', () => {
 		expect( ( firstNameValue || {} ).value ).toEqual( firstName.value );
 		expect( lastNameValue ).toBeDefined();
 		expect( ( lastNameValue || {} ).value ).toEqual( lastName.value );
-		expect( values.addressType ).toEqual( AddressTypeModel.ANON );
-	} );
-
-	it( 'uses initial address type over stored address type', () => {
-		const storedAddressType = { key: 'addressType', value: AddressTypeModel.PERSON };
-		const initialAddressType = 'firma';
-
-		const dataPersister = new FakeDataPersister( [ storedAddressType ] );
-		const values = createInitialDonationAddressValues( dataPersister, { addressType: initialAddressType } );
-
-		expect( values.addressType ).toEqual( AddressTypeModel.COMPANY );
-	} );
-
-	it( 'uses stored address type when initial address type is empty', () => {
-		const storedAddressType = { key: 'addressType', value: AddressTypeModel.PERSON };
-		const initialAddressType = '';
-
-		const dataPersister = new FakeDataPersister( [ storedAddressType ] );
-		const values = createInitialDonationAddressValues( dataPersister, { addressType: initialAddressType } );
-
-		expect( values.addressType ).toEqual( AddressTypeModel.PERSON );
-	} );
-
-	it( 'converts initial testType from string to AddressTypeModel', () => {
-		const initialAddressType = 'person';
-		const dataPersister = new FakeDataPersister( [] );
-
-		const values = createInitialDonationAddressValues( dataPersister, { addressType: initialAddressType } );
-
-		expect( values.addressType ).toEqual( AddressTypeModel.PERSON );
+		expect( values.isAnonymous ).toEqual( null );
+		expect( values.isCompany ).toEqual( false );
 	} );
 
 	it( 'uses stored receipt when initial receipt is missing', () => {
@@ -72,6 +44,24 @@ describe( 'createInitialDonationAddressValues', () => {
 		const values = createInitialDonationAddressValues( dataPersister, {} );
 
 		expect( values.receipt ).toEqual( true );
+	} );
+
+	it( 'uses stored is anonymous when initial is anonymous is missing', () => {
+		const storedIsAnonymous = { key: 'isAnonymous', value: true };
+
+		const dataPersister = new FakeDataPersister( [ storedIsAnonymous ] );
+		const values = createInitialDonationAddressValues( dataPersister, {} );
+
+		expect( values.isAnonymous ).toEqual( true );
+	} );
+
+	it( 'uses stored is company when initial is company is missing', () => {
+		const storedIsCompany = { key: 'isCompany', value: true };
+
+		const dataPersister = new FakeDataPersister( [ storedIsCompany ] );
+		const values = createInitialDonationAddressValues( dataPersister, {} );
+
+		expect( values.isCompany ).toEqual( true );
 	} );
 } );
 
