@@ -142,11 +142,21 @@ describe( 'AddressUpdateForm.vue', () => {
 		expect( wrapper.find<HTMLInputElement>( '#newsletter' ).element.checked ).toBe( true );
 	} );
 
-	it( 'marks not anonymous and receipt needed', async () => {
+	it( 'sets is anonymous false when mounted', async () => {
 		const store = createStore();
+		await store.dispatch( action( 'address', 'setIsAnonymous' ), null );
+
 		getWrapper( store, bankTransferConfirmationData );
 
 		expect( store.state.address.isAnonymous ).toBeFalsy();
+	} );
+
+	it( 'sets receipt true when mounted', async () => {
+		const store = createStore();
+		await store.dispatch( action( 'address', 'setReceiptChoice' ), null );
+
+		getWrapper( store, bankTransferConfirmationData );
+
 		expect( store.state.address.receipt ).toBeTruthy();
 	} );
 
