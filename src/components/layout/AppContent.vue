@@ -1,5 +1,5 @@
 <template>
-	<div :class="{ 'sidebar': $slots.sidebar }" :data-direction="$slots.sidebar ? 'rtl' : null">
+	<div :class="[ 'main-content', { 'sidebar': $slots.sidebar } ]" :data-direction="$slots.sidebar ? 'rtl' : null" data-nowrap>
 		<main id="content" class="stretch-single-content-card flow">
 			<slot name="content"/>
 		</main>

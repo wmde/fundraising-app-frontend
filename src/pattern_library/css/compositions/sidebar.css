@@ -20,7 +20,6 @@ EXCEPTIONS
 */
 .sidebar {
 	display: flex;
-	flex-wrap: wrap;
 	gap: var(--gutter, var(--space-s-l));
 }
 
@@ -33,6 +32,10 @@ EXCEPTIONS
 	flex-basis: 0;
 	flex-grow: 999;
 	min-width: var(--sidebar-content-min-width, 50%);
+}
+
+.sidebar:not([data-nowrap]) {
+	flex-wrap: wrap;
 }
 
 .sidebar[data-reversed] {
