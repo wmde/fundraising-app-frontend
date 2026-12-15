@@ -107,6 +107,16 @@ describe( 'Contact.vue', () => {
 		expect( errorSummaryItemIsFunctional( wrapper, 'messageBody', 'contact-form-messageBody' ) ).toBeTruthy();
 	} );
 
+	it( 'excludes honeypot fields from error summary', async () => {
+		const wrapper = getWrapper();
+		await wrapper.find( '#laika-contact' ).trigger( 'submit' );
+
+		const errorSummary = wrapper.find( '.error-summary' );
+		expect( errorSummary.exists() ).toBeTruthy();
+
+		expect( errorSummary.html() ).not.toContain( 'password' );
+	} );
+
 	it( 'Shows and hides field errors when initialised with them', async () => {
 		const wrapper = getWrapper( null, {
 			donationNumber: 'field_numeric',
