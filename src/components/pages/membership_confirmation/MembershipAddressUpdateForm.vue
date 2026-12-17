@@ -78,12 +78,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, inject, onMounted, ref, watch } from 'vue';
 import AutofillHandler from '@src/components/shared/AutofillHandler.vue';
 import type { AddressFormData, AddressValidity, ValidationResult } from '@src/view_models/Address';
 import { Validity } from '@src/view_models/Validity';
 import { action } from '@src/store/util';
-import { trackDynamicForm, trackFormSubmission } from '@src/util/tracking';
 import { mergeValidationResults } from '@src/util/merge_validation_results';
 import { camelizeName } from '@src/util/camlize_name';
 import type { Country } from '@src/view_models/Country';
@@ -104,6 +103,7 @@ import MembershipAddressUpdateFormErrorSummaries
 	from '@src/components/pages/membership_confirmation/MembershipAddressUpdateFormErrorSummaries.vue';
 import { AddressTypeModel } from '@src/view_models/AddressTypeModel';
 import RadioField from '@src/components/shared/form_fields/RadioField.vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	addressValidationPatterns: AddressValidation;
@@ -119,6 +119,7 @@ interface Props {
 const props = defineProps<Props>();
 const emit = defineEmits( [ 'address-updated', 'close' ] );
 const store = useStore();
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const addressForm = ref<HTMLFormElement>( null );
 const isValidating = ref<boolean>( false );
@@ -268,7 +269,7 @@ const submit = async (): Promise<void> => {
 		return;
 	}
 
-	trackFormSubmission( addressForm.value );
+	formTracker.trackFormSubmit( 'membership address update' );
 
 	props.membershipApplicantResource.put( getAddressData() ).then( ( addressData: MembershipAddress ) => {
 		isValidating.value = false;
@@ -296,7 +297,6 @@ onMounted( () => {
 		setAddressType( AddressTypeModel.PERSON );
 		addressTypeModel.value = AddressTypeModel.PERSON;
 	}
-	trackDynamicForm();
 
 	Object.entries( formData ).forEach( ( formItem ) => {
 		const key: string = formItem[ 0 ];

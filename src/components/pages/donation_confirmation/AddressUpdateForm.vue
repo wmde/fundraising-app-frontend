@@ -1,5 +1,5 @@
 <template>
-	<form id="address-update-form" class="flow compact" name="address-update-form" v-on:submit.prevent="submit" method="post" ref="addressForm">
+	<form id="address-update-form" class="flow compact" name="address-update-form" v-on:submit.prevent="submit" method="post">
 		<AddressUpdateFormErrorSummaries :show-error-summary="showErrorSummary"/>
 
 		<AutofillHandler v-on:autofill="onAutofill">
@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, inject, onMounted, ref } from 'vue';
 import AutofillHandler from '@src/components/shared/AutofillHandler.vue';
 import type { Address, AddressFormData, AddressValidity, ValidationResult } from '@src/view_models/Address';
 import { Validity } from '@src/view_models/Validity';
@@ -75,6 +75,7 @@ import AddressUpdateFormErrorSummaries from '@src/components/pages/donation_conf
 import type { UpdateDonorRequest } from '@src/api/UpdateDonorRequest';
 import ServerMessage from '@src/components/shared/ServerMessage.vue';
 import { useMailingListModel } from '@src/components/shared/composables/useMailingListModel';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	addressValidationPatterns: AddressValidation;
@@ -89,8 +90,8 @@ interface Props {
 const props = defineProps<Props>();
 const emit = defineEmits( [ 'address-updated', 'close' ] );
 const store = useStore();
+const formTracker = inject<FormTracker>( 'formTracker' );
 
-const addressForm = ref<HTMLFormElement>( null );
 const isValidating = ref<boolean>( false );
 const serverErrorMessage = ref<string>( '' );
 const showErrorSummary = ref<boolean>( false );
@@ -220,6 +221,8 @@ const submit = async (): Promise<void> => {
 		showErrorSummary.value = true;
 		return;
 	}
+
+	formTracker.trackFormSubmit( 'donation address update' );
 
 	props.donorResource.put( getAddressData() ).then( ( addressData: Address ) => {
 		isValidating.value = false;

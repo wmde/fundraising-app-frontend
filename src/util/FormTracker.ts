@@ -2,26 +2,26 @@ import { trackEvent } from '@src/util/tracking';
 
 export interface FormTracker {
 	trackFieldEntered: ( fieldName: string ) => void;
-	trackFormSubmit: () => void;
+	trackFormSubmit: ( formName: string ) => void;
 	trackSubmitErrors: ( fields: string[] ) => void;
 }
 
 export class MatomoFormTracker implements FormTracker {
-	private readonly formName: string;
+	private readonly pageName: string;
 
-	public constructor( formName: string ) {
-		this.formName = formName;
+	public constructor( pageName: string ) {
+		this.pageName = pageName;
 	}
 
 	trackFieldEntered( fieldName: string ): void {
-		trackEvent( this.formName, 'field-entered', fieldName );
+		trackEvent( this.pageName, 'field-entered', fieldName );
 	}
 
-	trackFormSubmit(): void {
-		trackEvent( this.formName, 'submit' );
+	trackFormSubmit( formName: string ): void {
+		trackEvent( this.pageName, 'submit', formName );
 	}
 
 	trackSubmitErrors( fields: string[] ): void {
-		fields.forEach( field => trackEvent( this.formName, 'submit-error', field ) );
+		fields.forEach( field => trackEvent( this.pageName, 'submit-error', field ) );
 	}
 }

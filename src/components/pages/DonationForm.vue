@@ -97,6 +97,7 @@ import Accordion from '@src/components/patterns/Accordion.vue';
 import AnonymousSection from '@src/components/pages/donation_form/AnonymousSection.vue';
 import { ANON_FEATURE } from '@src/config';
 import { action } from '@src/store/util';
+import { FormTracker } from '@src/util/FormTracker';
 
 defineOptions( {
 	name: 'DonationForm',
@@ -134,7 +135,8 @@ const { submit, submitValuesForm, showErrorSummary } = useDonationFormSubmitHand
 	store,
 	isDirectDebitPayment,
 	props.validateAddressUrl,
-	props.validateEmailUrl
+	props.validateEmailUrl,
+	inject<FormTracker>( 'formTracker' ),
 );
 
 onMounted( () => {

@@ -12,6 +12,7 @@ import { Store } from 'vuex';
 import { action } from '@src/store/util';
 import { errorSummaryItemIsFunctional } from '@test/unit/utils/errorSummaryItemIsFunctional';
 import { ANON_FEATURE, MAILING_LIST_ADDRESS_PAGE } from '@src/config';
+import { FormTracker } from '@src/util/FormTracker';
 
 vi.mock( 'axios' );
 vi.mocked( axios.get ).mockReturnValue( Promise.resolve( { data: [] } ) );
@@ -29,10 +30,12 @@ const errorSummaryScrollElement = { scrollIntoView: () => {} };
 Object.defineProperty( document, 'getElementById', { writable: true, configurable: true, value: () => errorSummaryScrollElement } );
 
 describe( 'DonationForm.vue', () => {
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
 		global.window.scrollTo = vi.fn();
 		vi.useFakeTimers();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: undefined };
 	} );
 
 	afterEach( () => {
@@ -83,7 +86,7 @@ describe( 'DonationForm.vue', () => {
 				plugins: [ store ?? createStore() ],
 				provide: {
 					bankValidationResource: newSucceedingBankValidationResource(),
-					formTracker: { trackFieldEntered: vi.fn() },
+					formTracker,
 				},
 			},
 			attachTo: document.body,
@@ -401,6 +404,40 @@ describe( 'DonationForm.vue', () => {
 		await flushPromises();
 
 		expect( submitForm.element.submit ).toHaveBeenCalled();
+	} );
+
+	it( 'tracks the submit', async () => {
+		vi.mocked( axios.post ).mockResolvedValue( { data: { status: 'OK' } } );
+		const wrapper = getWrapper();
+
+		const submitForm = wrapper.find<HTMLFormElement>( '#submit-form' );
+		submitForm.element.submit = vi.fn();
+
+		await wrapper.find( 'input[name="amount"][value="500"]' ).trigger( 'change' );
+		await wrapper.find( 'input[name="paymentType"][value="BEZ"]' ).trigger( 'change' );
+
+		await wrapper.find( '#iban' ).setValue( IBAN );
+		await wrapper.find( '#iban' ).trigger( 'blur' );
+
+		await wrapper.find( 'input[name="salutation"][value="Mr"]' ).trigger( 'change' );
+
+		await wrapper.find( '#first-name' ).setValue( 'first-name' );
+		await wrapper.find( '#first-name' ).trigger( 'blur' );
+
+		await wrapper.find( '#last-name' ).setValue( 'last-name' );
+		await wrapper.find( '#last-name' ).trigger( 'blur' );
+
+		await wrapper.find( '#email' ).setValue( 'joe@dolan.com' );
+		await wrapper.find( '#email' ).trigger( 'blur' );
+
+		await wrapper.find( '#donation-receipt' ).trigger( 'click' );
+
+		await wrapper.find( '#submit-btn' ).trigger( 'click' );
+
+		await vi.runAllTimersAsync();
+		await flushPromises();
+
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation' );
 	} );
 
 	it( 'switching between payment types with empty iban should reset iban validity', async () => {

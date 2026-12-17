@@ -147,11 +147,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from 'vue';
+import { computed, inject, nextTick, reactive, ref, watch } from 'vue';
 import { Helper } from '@src/store/util';
 import { Validity } from '@src/view_models/Validity';
 import type { ContactFormValidation } from '@src/view_models/Validation';
-import { trackFormSubmission } from '@src/util/tracking';
 import TextField from '@src/components/shared/form_fields/TextField.vue';
 import EmailField from '@src/components/shared/form_fields/EmailField.vue';
 import SelectField from '@src/components/shared/form_fields/SelectField.vue';
@@ -162,6 +161,7 @@ import ErrorSummary from '@src/components/shared/ErrorSummary.vue';
 import { useI18n } from 'vue-i18n';
 import type { ValidationSummaryItem } from '@src/Domain/Validation/ValidationSummaryItem';
 import ContentCard from '@src/components/patterns/ContentCard.vue';
+import { FormTracker } from '@src/util/FormTracker';
 import HoneyField from '@src/components/shared/form_fields/HoneyField.vue';
 
 defineOptions( {
@@ -185,6 +185,7 @@ const { t } = useI18n();
 
 const showServerErrorSummary = ref<boolean>( props.errors !== undefined );
 const showErrorSummary = ref<boolean>( false );
+const formTracker = inject<FormTracker>( 'formTracker' );
 // eslint-disable-next-line no-use-before-define
 const cancellationReasonReplacesSubject = computed( () => formData.topic.value === props.contactCategories.contact_topic_3 );
 const form = ref<HTMLFormElement>( null );
@@ -306,7 +307,7 @@ const submit = async (): Promise<void> => {
 		}
 	} );
 	if ( isValid ) {
-		trackFormSubmission( form.value );
+		formTracker.trackFormSubmit( 'contact' );
 		form.value.submit();
 	} else {
 		await nextTick();
