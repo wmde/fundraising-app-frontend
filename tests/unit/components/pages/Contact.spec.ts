@@ -31,7 +31,7 @@ describe( 'Contact.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 			attachTo: document.body,

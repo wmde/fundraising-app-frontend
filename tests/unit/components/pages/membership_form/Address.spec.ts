@@ -63,7 +63,7 @@ describe( 'Address.vue', () => {
 			global: {
 				plugins: [ store ],
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -176,7 +176,7 @@ describe( 'Address.vue', () => {
 			global: {
 				plugins: [ store ],
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

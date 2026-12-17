@@ -70,7 +70,7 @@ describe( 'MembershipForm.vue', () => {
 				plugins: [ store ],
 				provide: {
 					bankValidationResource: newSucceedingBankValidationResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 			components: {

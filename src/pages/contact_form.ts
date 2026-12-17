@@ -7,6 +7,7 @@ import Contact from '@src/components/pages/Contact.vue';
 import { createFeatureFetcher } from '@src/util/FeatureFetcher';
 import { bucketIdToCssClass } from '@src/util/bucket_id_to_css_class';
 import type { ContactInitialFormData } from '@src/components/pages/contact/ContactInitialFormData';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 interface ContactFormModel {
 	message: string;
@@ -23,7 +24,7 @@ const PAGE_IDENTIFIER = 'contact-form';
 const pageData = new PageDataInitializer<ContactFormModel>( '#appdata' );
 const featureFetcher = createFeatureFetcher( pageData.selectedBuckets, pageData.activeFeatures );
 
-createVueApp(
+const app = createVueApp(
 	App,
 	pageData.messages,
 	pageData.allowedCampaignParameters,
@@ -44,4 +45,7 @@ createVueApp(
 			contactEnabled: pageData.applicationVars.contact_enabled,
 		},
 	}
-).mount( '#app' );
+);
+
+app.provide( 'formTracker', new MatomoFormTracker( 'contact form' ) );
+app.mount( '#app' );

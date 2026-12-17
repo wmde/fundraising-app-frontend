@@ -42,7 +42,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -56,7 +56,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -70,7 +70,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -88,7 +88,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -110,7 +110,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeFailingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -129,7 +129,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 			global: {
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

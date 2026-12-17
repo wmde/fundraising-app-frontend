@@ -88,7 +88,7 @@ describe( 'PostalAddressFields.vue', () => {
 			props: newTestProperties( {} ),
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
@@ -116,7 +116,7 @@ describe( 'PostalAddressFields.vue', () => {
 				props: newTestProperties( {} ),
 				global: {
 					provide: {
-						trackFieldInteraction: vi.fn(),
+						formTracker: { trackFieldEntered: vi.fn() },
 					},
 				},
 			} ),
@@ -134,7 +134,7 @@ describe( 'PostalAddressFields.vue', () => {
 			props,
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
