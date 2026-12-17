@@ -1,5 +1,13 @@
 <template>
-	<ContentCard>
+	<ContentCard v-if="!contactEnabled">
+		<template #heading>
+			<h1>{{ $t( 'contact_form_title' ) }}</h1>
+		</template>
+		<template #content>
+			<p>{{  $t( 'contact_form_disabled', { contactEmail } ) }}</p>
+		</template>
+	</ContentCard>
+	<ContentCard v-else>
 		<template #heading>
 			<h1>{{ $t( 'contact_form_title' ) }}</h1>
 		</template>
@@ -163,9 +171,13 @@ interface Props {
 	initialFormData?: ContactInitialFormData;
 	errors?: Record<string, string>;
 	validationPatterns: ContactFormValidation;
+	contactEmail: string;
+	contactEnabled?: boolean;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults( defineProps<Props>(), {
+	contactEnabled: true,
+} );
 const { t } = useI18n();
 
 const showServerErrorSummary = ref<boolean>( props.errors !== undefined );
