@@ -6,14 +6,6 @@ interface MatomoLoggable {
 	push( eventData: Array<any> ): void;
 }
 
-export function trackDynamicForm() {
-	_paq.push( [ 'FormAnalytics::scanForForms' ] );
-}
-
-export function trackFormSubmission( formElement: HTMLFormElement ) {
-	_paq.push( [ 'FormAnalytics::trackFormSubmit', formElement ] );
-}
-
 export function trackFormFieldRestored( formName: string, formFieldName: string ) {
 	_paq.push( [ 'trackEvent', 'Form Field Restored', formName, formFieldName ] );
 }

@@ -234,8 +234,7 @@
 					:salutations="salutations"
 					:address-validation-patterns="addressValidationPatterns"
 					:date-of-birth-validation-pattern="dateOfBirthValidationPattern"
-					ref="addressFieldsRef">
-				</AddressFields>
+				/>
 			</template>
 		</ContentCard>
 
@@ -288,7 +287,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, inject } from 'vue';
 import type { Country } from '@src/view_models/Country';
 import type { CampaignValues } from '@src/view_models/CampaignValues';
 import type { AddressValidation } from '@src/view_models/Validation';
@@ -305,7 +304,6 @@ import { useMembershipTypeModel } from '@src/components/pages/membership_form/us
 import { MembershipTypeModel } from '@src/view_models/MembershipTypeModel';
 import { AddressTypeModel } from '@src/view_models/AddressTypeModel';
 import { useMembershipFormSubmitHandler } from '@src/components/pages/membership_form/useMembershipFormSubmitHandler';
-import { trackFormSubmission } from '@src/util/tracking';
 import AddressFields from '@src/components/pages/membership_form/Address.vue';
 import FormButton from '@src/components/shared/form_elements/FormButton.vue';
 import SubmitValues from '@src/components/pages/membership_form/SubmitValues.vue';
@@ -321,6 +319,7 @@ import GlobeIcon from '@src/components/shared/icons/GlobeIcon.vue';
 import BooksIcon from '@src/components/shared/icons/BooksIcon.vue';
 import ShieldIcon from '@src/components/shared/icons/ShieldIcon.vue';
 import SoftwareTechnologyIcon from '@src/components/shared/icons/SoftwareTechnologyIcon.vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	validateAddressUrl: string;
@@ -343,7 +342,7 @@ interface Props {
 const props = defineProps<Props>();
 const store = useStore();
 
-const addressFieldsRef = ref<HTMLFormElement>();
+const formTracker = inject<FormTracker>( 'formTracker' );
 const { disabledAddressTypes, addressType, setAddressType, addressSummary } = useAddressTypeFunctions( store );
 const { bankDataSummary } = useMembershipBankDataSummary( store );
 const { paymentSummary } = useMembershipPaymentFunctions( store );
@@ -354,7 +353,7 @@ const disabledMembershipTypes = computed(
 	}
 );
 const trackAddressForm = () => {
-	trackFormSubmission( addressFieldsRef.value );
+	formTracker.trackFormSubmit( 'membership' );
 };
 const isDirectDebitPayment = computed( (): boolean => store.state.membership_fee.values.type === 'BEZ' );
 

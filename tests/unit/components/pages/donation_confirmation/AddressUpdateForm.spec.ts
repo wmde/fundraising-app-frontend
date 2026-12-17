@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils';
 import { createStore } from '@src/store/donor_update_store';
 import AddressUpdateForm from '@src/components/pages/donation_confirmation/AddressUpdateForm.vue';
@@ -11,6 +11,7 @@ import { Store } from 'vuex';
 import type { DonorResource } from '@src/api/DonorResource';
 import { errorSummaryItemIsFunctional } from '@test/unit/utils/errorSummaryItemIsFunctional';
 import { nextTick } from 'vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 const anonAddress = {
 	addressType: 'anonym',
@@ -102,6 +103,12 @@ const errorSummaryScrollElement = { scrollIntoView: () => {} };
 Object.defineProperty( document, 'getElementById', { writable: true, configurable: true, value: () => errorSummaryScrollElement } );
 
 describe( 'AddressUpdateForm.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: undefined };
+	} );
+
 	const getWrapper = ( store: Store<any>, confirmationData: any, donorResource: DonorResource = defaultDonorResource ): VueWrapper<any> => {
 		return mount( AddressUpdateForm, {
 			props: {
@@ -115,7 +122,7 @@ describe( 'AddressUpdateForm.vue', () => {
 			global: {
 				plugins: [ store ],
 				provide: {
-					formTracker: { trackFieldEntered: vi.fn() },
+					formTracker,
 				},
 			},
 		} );
@@ -365,5 +372,20 @@ describe( 'AddressUpdateForm.vue', () => {
 		expect( wrapper.find( '[href="#city"]' ).exists() ).toBeTruthy();
 		expect( wrapper.find( '[href="#country"]' ).exists() ).toBeTruthy();
 		expect( wrapper.find( '[href="#email"]' ).exists() ).toBeTruthy();
+	} );
+
+	// TODO: Remove axios from the store
+	it.skip( 'tracks the form submit', async () => {
+		const store = createStore();
+		await store.dispatch(
+			action( 'address', 'initializeAddress' ),
+			addressData( validAddress, 'person' )
+		);
+
+		const wrapper = getWrapper( store, bankTransferConfirmationData );
+
+		await wrapper.find( '#address-update-form' ).trigger( 'submit' );
+
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation address update' );
 	} );
 } );

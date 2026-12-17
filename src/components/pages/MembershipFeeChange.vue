@@ -132,6 +132,7 @@ import FeeAlreadyChangedMessage from '@src/components/pages/membership_fee_chang
 import SuccessMessage from '@src/components/pages/membership_fee_change/SuccessMessage.vue';
 import SuggestedAmountField from '@src/components/shared/form_fields/SuggestedAmountField.vue';
 import InactiveMessage from '@src/components/pages/membership_fee_change/InactiveMessage.vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	uuid: string;
@@ -144,6 +145,7 @@ const props = defineProps<Props>();
 const { t } = useI18n();
 const bankValidationResource = inject<BankValidationResource>( 'bankValidationResource' );
 const membershipFeeChangeResource = inject<MembershipFeeChangeResource>( 'membershipFeeChangeResource' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const newFee = ref<number>( props.suggestedAmountInCents );
 const isFeeValid = ref<boolean>( true );
@@ -257,6 +259,8 @@ const validateAndSubmit = async (): Promise<void> => {
 		isValidating.value = false;
 		return;
 	}
+
+	formTracker.trackFormSubmit( 'membership fee change' );
 
 	membershipFeeChangeResource.put( newFeeChangeRequest() ).then( ( response: FeeChangeResponse ) => {
 		isValidating.value = false;

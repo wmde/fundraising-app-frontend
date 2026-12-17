@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils';
 import { createStore } from '@src/store/membership_applicant_update_store';
 import MembershipAddressUpdateForm from '@src/components/pages/membership_confirmation/MembershipAddressUpdateForm.vue';
@@ -12,6 +12,7 @@ import { Store } from 'vuex';
 import type { MembershipApplicantResource } from '@src/api/MembershipApplicantResource';
 import { errorSummaryItemIsFunctional } from '@test/unit/utils/errorSummaryItemIsFunctional';
 import axios from 'axios';
+import { FormTracker } from '@src/util/FormTracker';
 
 vi.mock( 'axios' );
 vi.mocked( axios.post ).mockReturnValue( Promise.resolve( { data: [] } ) );
@@ -66,6 +67,12 @@ const errorSummaryScrollElement = { scrollIntoView: () => {} };
 Object.defineProperty( document, 'getElementById', { writable: true, configurable: true, value: () => errorSummaryScrollElement } );
 
 describe( 'MembershipAddressUpdateForm.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: undefined };
+	} );
+
 	const getWrapper = (
 		store: Store<any>,
 		confirmationData: any = sustainingMembershipConfirmationData,
@@ -85,7 +92,7 @@ describe( 'MembershipAddressUpdateForm.vue', () => {
 			global: {
 				plugins: [ store ],
 				provide: {
-					formTracker: { trackFieldEntered: vi.fn() },
+					formTracker,
 				},
 			},
 		} );
@@ -293,5 +300,20 @@ describe( 'MembershipAddressUpdateForm.vue', () => {
 
 		expect( wrapper.find( '.server-message' ).exists() ).toBe( true );
 		expect( wrapper.find( '.server-message' ).text() ).toStrictEqual( error );
+	} );
+
+	it( 'tracks the form submit', async () => {
+		const store = createStore();
+		store.dispatch = vi.fn().mockResolvedValue( { status: 'OK', messages: {} } );
+
+		const membershipApplicantResource = {
+			put: vi.fn().mockResolvedValue( 'success' ),
+		};
+
+		const wrapper = getWrapper( store, sustainingMembershipConfirmationData, membershipApplicantResource );
+
+		await wrapper.find( '#address-update-form' ).trigger( 'submit' );
+
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership address update' );
 	} );
 } );
