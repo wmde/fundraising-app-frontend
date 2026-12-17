@@ -97,7 +97,7 @@ describe( 'MembershipConfirmation.vue', () => {
 					$n: ( amount: string ) => amount,
 				},
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

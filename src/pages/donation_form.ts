@@ -21,6 +21,7 @@ import { ApiCityAutocompleteResource } from '@src/api/CityAutocompleteResource';
 import { createFeatureFetcher } from '@src/util/FeatureFetcher';
 import { ApiStreetAutocompleteResource } from '@src/api/StreetAutocompleteResource';
 import { ApiBankValidationResource } from '@src/api/BankValidationResource';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 interface DonationFormModel {
 	initialFormValues: any;
@@ -108,6 +109,7 @@ dataPersister.initialize( persistenceItems ).then( () => {
 			pageData.applicationVars.urls.convertBankData
 		) );
 		app.provide( StoreKey, store );
+		app.provide( 'formTracker', new MatomoFormTracker( 'donation form' ) );
 		app.use( store );
 		app.mount( '#app' );
 	} );

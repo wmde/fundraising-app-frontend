@@ -12,7 +12,7 @@ describe( 'IncentivesField', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

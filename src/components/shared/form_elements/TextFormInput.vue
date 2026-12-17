@@ -37,7 +37,7 @@
 
 import { useInputModel } from '@src/components/shared/form_elements/useInputModel';
 import { inject } from 'vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	inputType: 'text' | 'textarea';
@@ -62,10 +62,10 @@ const props = withDefaults( defineProps<Props>(), {
 const emit = defineEmits( [ 'update:modelValue', 'focus', 'blur', 'input', 'keyup', 'keydown' ] );
 
 const inputModel = useInputModel<string | number>( () => props.modelValue, props.modelValue, emit );
-const trackFieldInteraction = inject<trackFieldInteractionType>( 'trackFieldInteraction' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const onFocus = ( event: Event ): void => {
-	trackFieldInteraction( props.name, 'focus' );
+	formTracker.trackFieldEntered( props.name );
 	emit( 'focus', event );
 };
 const onBlur = ( event: Event ): void => emit( 'blur', event );

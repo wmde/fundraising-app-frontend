@@ -22,7 +22,7 @@ describe( 'TextField.vue', () => {
 			slots,
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

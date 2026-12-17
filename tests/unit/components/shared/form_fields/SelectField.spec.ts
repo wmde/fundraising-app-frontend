@@ -19,7 +19,7 @@ describe( 'SelectField.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

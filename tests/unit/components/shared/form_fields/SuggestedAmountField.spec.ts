@@ -21,7 +21,7 @@ describe( 'SuggestedAmountField.vue', () => {
 					$n: ( n: number, format: string ) => `${n}-${format}`,
 				},
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

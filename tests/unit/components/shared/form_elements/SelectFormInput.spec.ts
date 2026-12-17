@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import SelectFormInput from '@src/components/shared/form_elements/SelectFormInput.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'SelectFormInput.vue', () => {
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = (): VueWrapper<any> => {
@@ -24,7 +24,7 @@ describe( 'SelectFormInput.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -66,7 +66,7 @@ describe( 'SelectFormInput.vue', () => {
 
 			await wrapper.find<HTMLSelectElement>( 'select' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'select', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'select' );
 		} );
 	} );
 

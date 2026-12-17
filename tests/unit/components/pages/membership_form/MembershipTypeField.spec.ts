@@ -18,7 +18,7 @@ describe( 'MembershipTypeField.vue', () => {
 			global: {
 				plugins: [ store ],
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

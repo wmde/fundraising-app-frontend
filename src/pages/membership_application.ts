@@ -29,6 +29,7 @@ import type { TrackingData } from '@src/view_models/TrackingData';
 import { ApiBankValidationResource } from '@src/api/BankValidationResource';
 import DefaultSidebar from '@src/components/layout/DefaultSidebar.vue';
 import Sidebar from '@src/components/pages/membership_form/Sidebar.vue';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 interface MembershipAmountModel {
 	presetAmounts: Array<string>;
@@ -123,6 +124,7 @@ dataPersister.initialize( persistenceItems ).then( () => {
 			pageData.applicationVars.urls.validateIban,
 			pageData.applicationVars.urls.convertBankData
 		) );
+		app.provide( 'formTracker', new MatomoFormTracker( 'membership form' ) );
 		app.use( store );
 		app.mount( '#app' );
 	} );

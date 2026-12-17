@@ -7,7 +7,7 @@
 		:class="{ 'is-danger': hasError }"
 		:aria-invalid="hasError"
 		:aria-describedby="ariaDescribedby"
-		@focus="trackFieldInteraction( name, 'focus' )"
+		@focus="formTracker.trackFieldEntered( name )"
 	>
 		<slot/>
 	</select>
@@ -17,7 +17,7 @@
 
 import { useInputModel } from '@src/components/shared/form_elements/useInputModel';
 import { inject } from 'vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	modelValue: string | number;
@@ -37,6 +37,6 @@ const props = withDefaults( defineProps<Props>(), {
 const emit = defineEmits( [ 'update:modelValue', 'focus', 'blur' ] );
 
 const inputModel = useInputModel<string | number>( () => props.modelValue, props.modelValue, emit );
-const trackFieldInteraction = inject<trackFieldInteractionType>( 'trackFieldInteraction' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 </script>

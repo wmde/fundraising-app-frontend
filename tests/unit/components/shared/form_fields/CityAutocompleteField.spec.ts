@@ -4,7 +4,7 @@ import { mount, VueWrapper } from '@vue/test-utils';
 import CityAutocompleteField from '@src/components/shared/form_fields/CityAutocompleteField.vue';
 import { FakeCityAutocompleteResource } from '@test/unit/TestDoubles/FakeCityAutocompleteResource';
 import { Mock } from '@vitest/spy';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 const cityAutocompleteResource = new FakeCityAutocompleteResource();
 const placeholderKey = 'form_for_example';
@@ -12,10 +12,10 @@ const placeholderKeyWhenSuggestionsExist = 'form_autocomplete_prompt';
 
 describe( 'CityAutocompleteField.vue', () => {
 	let scrollElement: { scrollIntoView: Mock<any> };
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( postcode: string = '' ): VueWrapper<any> => {
@@ -39,7 +39,7 @@ describe( 'CityAutocompleteField.vue', () => {
 			global: {
 				provide: {
 					cityAutocompleteResource,
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -274,7 +274,7 @@ describe( 'CityAutocompleteField.vue', () => {
 
 			await wrapper.find<HTMLInputElement>( '#city' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'city', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'city' );
 		} );
 	} );
 

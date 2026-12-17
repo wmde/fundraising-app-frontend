@@ -12,7 +12,7 @@ describe( 'MailingListField.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );
