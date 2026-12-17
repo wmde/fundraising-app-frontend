@@ -3,14 +3,14 @@ import { mount, VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import CountryAutocompleteField from '@src/components/shared/form_fields/CountryAutocompleteField.vue';
 import countries from '@test/data/countries';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'CountryAutocompleteField.vue', () => {
 	let scrollElement: { scrollIntoView: () => void };
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( modelValue: string = '', wasRestored: boolean = false ): VueWrapper<any> => {
@@ -34,7 +34,7 @@ describe( 'CountryAutocompleteField.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -325,7 +325,7 @@ describe( 'CountryAutocompleteField.vue', () => {
 
 			await wrapper.find<HTMLInputElement>( '#country' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'country', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'country' );
 		} );
 	} );
 

@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import CheckboxMultipleFormInput from '@src/components/shared/form_elements/CheckboxMultipleFormInput.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'CheckboxMultipleFormInput.vue', () => {
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = (): VueWrapper<any> => {
@@ -22,7 +22,7 @@ describe( 'CheckboxMultipleFormInput.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -64,7 +64,7 @@ describe( 'CheckboxMultipleFormInput.vue', () => {
 
 			await wrapper.find<HTMLInputElement>( 'input' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'captain', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'captain' );
 		} );
 	} );
 

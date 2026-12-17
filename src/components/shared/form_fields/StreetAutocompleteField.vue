@@ -60,7 +60,7 @@
 			@field-changed="onBuildingNumberBlur"
 			:is-max-width-field="isMaxWidthField"
 			:aria-describedby="props.ariaDescribedby"
-			@focus="trackFieldInteraction( 'building-number', 'focus' )"
+			@focus="formTracker.trackFieldEntered( 'building-number' )"
 		>
 			<template #message v-if="showBuildingNumberWarning">
 				{{ $t( 'donation_form_street_number_warning' ) }}
@@ -74,15 +74,15 @@ import TextField from '@src/components/shared/form_fields/TextField.vue';
 import { computed, inject, nextTick, onMounted, ref, useSlots, watch } from 'vue';
 import { joinStreetAndBuildingNumber, splitStreetAndBuildingNumber } from '@src/util/street_and_building_number_tools';
 import { useAriaDescribedby } from '@src/components/shared/composables/useAriaDescribedby';
-import { NullStreetAutocompleteResource } from '@src/api/StreetAutocompleteResource';
 import type { StreetAutocompleteResource } from '@src/api/StreetAutocompleteResource';
+import { NullStreetAutocompleteResource } from '@src/api/StreetAutocompleteResource';
 import { useStreetsResource } from '@src/components/shared/form_fields/useStreetsResource';
 import { updateAutocompleteScrollPosition } from '@src/components/shared/form_fields/updateAutocompleteScrollPosition';
 import { autoscrollMaxWidth, useAutocompleteScrollIntoViewOnFocus } from '@src/components/shared/form_fields/useAutocompleteScrollIntoViewOnFocus';
 import FieldContainer from '@src/components/patterns/FieldContainer.vue';
 import { useValueEqualsPlaceholderWarning } from '@src/components/shared/composables/useValueEqualsPlaceholderWarning';
 import { useI18n } from 'vue-i18n';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 enum InteractionState {
 	Typing,
@@ -105,7 +105,7 @@ const props = defineProps<Props>();
 const emit = defineEmits( [ 'update:modelValue', 'field-changed' ] );
 const { t } = useI18n();
 const slots = useSlots();
-const trackFieldInteraction = inject<trackFieldInteractionType>( 'trackFieldInteraction' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const streetNameModel = ref<string>( '' );
 const buildingNumberModel = ref<string>( '' );
@@ -142,7 +142,7 @@ const onUpdateModel = (): void => {
 };
 
 const onStreetNameFocus = ( event: Event ) => {
-	trackFieldInteraction( 'street-name', 'focus' );
+	formTracker.trackFieldEntered( 'street-name' );
 	autocompleteIsActive.value = true;
 	scrollIntoView();
 	( event.target as HTMLInputElement ).select();

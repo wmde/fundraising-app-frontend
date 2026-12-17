@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import AnonymousSection from '@src/components/pages/donation_form/AnonymousSection.vue';
 import { createStore } from '@src/store/donation_store';
@@ -8,6 +8,9 @@ describe( 'AnonymousSection.vue', () => {
 		const wrapper = mount( AnonymousSection, {
 			global: {
 				plugins: [ createStore() ],
+				provide: {
+					formTracker: { trackFieldEntered: vi.fn() },
+				},
 			},
 		} );
 

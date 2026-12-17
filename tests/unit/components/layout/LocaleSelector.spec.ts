@@ -21,7 +21,7 @@ describe( 'LocaleSelector.vue', () => {
 		return mount( LocaleSelector, {
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

@@ -83,7 +83,7 @@ describe( 'DonationForm.vue', () => {
 				plugins: [ store ?? createStore() ],
 				provide: {
 					bankValidationResource: newSucceedingBankValidationResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 			attachTo: document.body,

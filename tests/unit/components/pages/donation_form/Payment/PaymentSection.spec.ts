@@ -25,7 +25,7 @@ describe( 'PaymentSection.vue', () => {
 				plugins: [ store ],
 				provide: {
 					bankValidationResource: new FakeBankValidationResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 			attachTo: document.body,

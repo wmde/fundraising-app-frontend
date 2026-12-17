@@ -5,16 +5,16 @@ import { separator } from '@src/util/street_and_building_number_tools';
 import { nextTick } from 'vue';
 import { FakeStreetAutocompleteResource } from '@test/unit/TestDoubles/FakeStreetAutocompleteResource';
 import { Mock } from '@vitest/spy';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 const streetAutocompleteResource = new FakeStreetAutocompleteResource();
 
 describe( 'StreetAutocompleteField.vue', () => {
 	let scrollElement: { scrollIntoView: Mock<any> };
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( value: string = '', postcode: string = '' ): VueWrapper<any> => {
@@ -34,7 +34,7 @@ describe( 'StreetAutocompleteField.vue', () => {
 			global: {
 				provide: {
 					streetAutocompleteResource,
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 			attachTo: document.body,
@@ -304,7 +304,7 @@ describe( 'StreetAutocompleteField.vue', () => {
 
 			await field.trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'street-name', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'street-name' );
 		} );
 
 		it( 'tracks building number focus events', async () => {
@@ -313,7 +313,7 @@ describe( 'StreetAutocompleteField.vue', () => {
 
 			await field.trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'building-number', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'building-number' );
 		} );
 	} );
 

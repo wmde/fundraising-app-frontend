@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import CheckboxSingleFormInput from '@src/components/shared/form_elements/CheckboxSingleFormInput.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'CheckboxSingleFormInput.vue', () => {
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( modelValue: boolean ): VueWrapper<any> => {
@@ -21,7 +21,7 @@ describe( 'CheckboxSingleFormInput.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -64,7 +64,7 @@ describe( 'CheckboxSingleFormInput.vue', () => {
 			await wrapper.setProps( { name: 'wonderpets' } );
 			await wrapper.find<HTMLInputElement>( 'input' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'wonderpets', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'wonderpets' );
 		} );
 	} );
 
