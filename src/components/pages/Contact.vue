@@ -134,6 +134,8 @@
 					@field-changed="() => validateField( 'comment' )"
 				/>
 
+				<HoneyField/>
+
 				<div class="contact-form-button">
 					<FormButton id="submit-btn" button-type="submit">
 						{{ $t('contact_form_submit_button') }}
@@ -160,6 +162,7 @@ import ErrorSummary from '@src/components/shared/ErrorSummary.vue';
 import { useI18n } from 'vue-i18n';
 import type { ValidationSummaryItem } from '@src/Domain/Validation/ValidationSummaryItem';
 import ContentCard from '@src/components/patterns/ContentCard.vue';
+import HoneyField from '@src/components/shared/form_fields/HoneyField.vue';
 
 defineOptions( {
 	name: 'Contact',
