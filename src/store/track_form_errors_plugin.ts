@@ -10,21 +10,30 @@ export const trackFormErrorPlugin = ( store: Store<any>, formName: string ) => {
 	};
 	const storeName = formNameToStoreNameLookUp[ formName ];
 
-	let prevState = { ... store.state[ storeName ].validity };
+	const trackedErrors = [];
 
 	store.subscribe( ( mutation: MutationPayload, mutatedState: any ) => {
 
-		if ( mutation.type === ( storeName + '/VALIDATE_INPUT' ) ) {
-			const currentFormFieldName = mutation.payload.name;
+		if ( mutation.type !== ( storeName + '/VALIDATE_INPUT' ) ) {
+			return;
+		}
 
-			if ( prevState[ currentFormFieldName ] === Validity.INCOMPLETE
-				|| prevState[ currentFormFieldName ] === Validity.VALID ) {
+		// We don't track when the field is empty because this happens when
+		// a donor focuses then blurs a field without entering any data
+		if ( mutation.payload?.value === '' ) {
+			return;
+		}
 
-				if ( mutatedState[ storeName ].validity[ currentFormFieldName ] === Validity.INVALID ) {
-					trackFormValidationErrors( formName, currentFormFieldName );
-				}
-			}
-			prevState = { ...mutatedState[ storeName ].validity };
+		const currentFormFieldName = mutation.payload.name;
+
+		// We only track an error once
+		if ( trackedErrors.includes( currentFormFieldName ) ) {
+			return;
+		}
+
+		if ( mutatedState[ storeName ].validity[ currentFormFieldName ] === Validity.INVALID ) {
+			trackFormValidationErrors( formName, currentFormFieldName );
+			trackedErrors.push( currentFormFieldName );
 		}
 	} );
 };
