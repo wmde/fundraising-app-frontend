@@ -254,36 +254,42 @@ const formData = reactive<ContactFormData>( {
 
 const validationItems = computed<ValidationSummaryItem[]>( () => [
 	{
+		fieldName: formData.donationNumber.name,
 		validity: formData.donationNumber.validity,
 		message: t( 'contact_form_donation_number_error' ),
 		focusElement: 'donationNumber',
 		scrollElement: 'contact-form-donationNumber',
 	},
 	{
+		fieldName: formData.email.name,
 		validity: formData.email.validity,
 		message: t( 'contact_form_email_error' ),
 		focusElement: 'email',
 		scrollElement: 'address-form-email',
 	},
 	{
+		fieldName: formData.topic.name,
 		validity: formData.topic.validity,
 		message: t( 'contact_form_topic_error' ),
 		focusElement: 'topic',
 		scrollElement: 'contact-form-topic',
 	},
 	{
+		fieldName: formData.subject.name,
 		validity: formData.subject.validity,
 		message: t( 'contact_form_subject_error' ),
 		focusElement: 'subject',
 		scrollElement: 'contact-form-subject',
 	},
 	{
+		fieldName: formData.cancellationReason.name,
 		validity: formData.cancellationReason.validity,
 		message: t( 'contact_form_reason_error' ),
 		focusElement: 'cancellationReason',
 		scrollElement: 'contact-form-cancellation-reason',
 	},
 	{
+		fieldName: formData.comment.name,
 		validity: formData.comment.validity,
 		message: t( 'contact_form_body_error' ),
 		focusElement: 'messageBody',

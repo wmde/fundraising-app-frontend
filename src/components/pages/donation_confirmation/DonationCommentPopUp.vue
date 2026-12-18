@@ -20,6 +20,7 @@
 				:is-visible="commentErrored"
 				:items="[
 					{
+						fieldName: 'comment',
 						validity: commentErrored ? Validity.INVALID : Validity.VALID,
 						message: $t( commentError ),
 						focusElement: 'comment',

@@ -57,12 +57,14 @@
 
 							<ErrorSummary :is-visible="showCalculatorErrorSummary" :focus-on-submit="false" :items="[
 								{
+									fieldName: 'account number',
 									validity: accountNumberError ? Validity.INVALID : Validity.VALID,
 									message: $t( 'donation_form_account_number_error' ),
 									focusElement: 'account-number',
 									scrollElement: 'iban-calculator'
 								},
 								{
+									fieldName: 'bank code',
 									validity: bankCodeError ? Validity.INVALID : Validity.VALID,
 									message: $t( 'donation_form_bank_code_error' ),
 									focusElement: 'bank-code',

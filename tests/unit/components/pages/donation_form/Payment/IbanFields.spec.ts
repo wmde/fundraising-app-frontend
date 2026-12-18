@@ -21,7 +21,7 @@ describe( 'IbanFields.vue', () => {
 				plugins: [ store ?? createStore() ],
 				provide: {
 					bankValidationResource: bankValidationResource ?? new FakeBankValidationResource(),
-					formTracker: { trackFieldEntered: vi.fn() },
+					formTracker: { trackFieldEntered: vi.fn(), trackSubmitErrors: vi.fn() },
 				},
 			},
 		} );
