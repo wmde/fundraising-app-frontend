@@ -17,18 +17,21 @@
 					:is-visible="showErrorSummary"
 					:items="[
 						{
+							fieldName: 'custom amount',
 							validity: isFeeValid ? Validity.VALID : Validity.INVALID,
 							message: $t( 'error_summary_amount' ),
 							focusElement: 'custom-amount',
 							scrollElement: 'upgrade-form-custom-amount',
 						},
 						{
+							fieldName: 'member name',
 							validity: isMemberNameValid ? Validity.VALID : Validity.INVALID,
 							message: $t('membership_fee_upgrade_member_name_error_message'),
 							focusElement: 'member-name',
 							scrollElement: 'upgrade-form-member-name',
 						},
 						{
+							fieldName: 'iban',
 							validity: isIbanValid ? Validity.VALID : Validity.INVALID,
 							message: $t('donation_form_payment_iban_error'),
 							focusElement: 'iban',

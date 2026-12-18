@@ -1,10 +1,16 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ErrorSummary from '@src/components/shared/ErrorSummary.vue';
 import { shallowMount, VueWrapper } from '@vue/test-utils';
 import { Validity } from '@src/view_models/Validity';
 import { nextTick } from 'vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'ErrorSummary.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: undefined, trackFormSubmit: undefined, trackSubmitErrors: vi.fn() };
+	} );
 
 	afterEach( () => {
 		document.getElementsByTagName( 'html' )[ 0 ].innerHTML = '';
@@ -16,12 +22,14 @@ describe( 'ErrorSummary.vue', () => {
 				isVisible: false,
 				items: [
 					{
+						fieldName: 'amount',
 						validity: Validity.INVALID,
 						message: 'donation_form_error_summary_amount',
 						focusElement: 'amount-500',
 						scrollElement: 'payment-form-amount',
 					},
 					{
+						fieldName: 'payment type',
 						validity: Validity.INVALID,
 						message: 'donation_form_error_summary_payment_type',
 						focusElement: 'paymentType-0',
@@ -29,6 +37,11 @@ describe( 'ErrorSummary.vue', () => {
 					},
 				],
 				focusOnSubmit: true,
+			},
+			global: {
+				provide: {
+					formTracker,
+				},
 			},
 			attachTo: document.body,
 		} );
@@ -45,6 +58,16 @@ describe( 'ErrorSummary.vue', () => {
 
 		expect( document.activeElement ).toStrictEqual( wrapper.element );
 		expect( scrollElement.scrollIntoView ).toHaveBeenCalledWith( { behavior: 'auto' } );
+	} );
+
+	it( 'tracks when it becomes visible', async () => {
+		const wrapper = getWrapper();
+
+		await wrapper.setProps( { focusOnSubmit: false } );
+		await wrapper.setProps( { isVisible: true } );
+		await nextTick();
+
+		expect( formTracker.trackSubmitErrors ).toHaveBeenCalledExactlyOnceWith( [ 'amount', 'payment type' ] );
 	} );
 
 	it( 'Does not focus the summary when it becomes visible and focusOnSubmit is false', async () => {

@@ -33,7 +33,8 @@
 <script setup lang="ts">
 import type { ValidationSummaryItem } from '@src/Domain/Validation/ValidationSummaryItem';
 import { Validity } from '@src/view_models/Validity';
-import { nextTick, ref, watch } from 'vue';
+import { inject, nextTick, ref, watch } from 'vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	isVisible: boolean;
@@ -47,6 +48,7 @@ const props = withDefaults( defineProps<Props>(), {
 	focusOnSubmit: true,
 } );
 const errorSummary = ref<HTMLElement>( null );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const onClickError = ( focusElementId: string, scrollElementId: string ) => {
 	const focusElement = document.getElementById( focusElementId );
@@ -67,6 +69,10 @@ watch( () => props.isVisible, async ( newIsVisible: boolean ) => {
 		const errorScrollElement = document.getElementById( `${props.idNamespace}error-summary` );
 		errorSummary.value.focus( { preventScroll: true } );
 		errorScrollElement.scrollIntoView( { behavior: 'auto' } );
+	}
+
+	if ( newIsVisible ) {
+		formTracker.trackSubmitErrors( props.items.filter( item => item.validity === Validity.INVALID ).map( item => item.fieldName ) );
 	}
 } );
 
