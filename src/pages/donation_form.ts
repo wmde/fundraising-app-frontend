@@ -44,7 +44,7 @@ const pageData = new PageDataInitializer<DonationFormModel>( '#appdata' );
 const dataPersister = createDataPersister( new LocalStorageRepository(), FORM_NAMESPACE, pageData.applicationVars.userDataKey );
 const featureFetcher = createFeatureFetcher( pageData.selectedBuckets, pageData.activeFeatures );
 const campaignParameters = new CampaignParameters( new URLSearchParams( window.location.search ) );
-const formTracker = new MatomoFormTracker( 'donation form' );
+const formTracker = new MatomoFormTracker( 'donation page' );
 const store = createStore( [ dataPersister.getPlugin( persistenceItems ), createTrackFormErrorsPlugin( 'address', formTracker ) ] );
 
 dataPersister.initialize( persistenceItems ).then( () => {
