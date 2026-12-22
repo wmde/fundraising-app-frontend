@@ -6,10 +6,6 @@ interface MatomoLoggable {
 	push( eventData: Array<any> ): void;
 }
 
-export function trackFormFieldRestored( formName: string, formFieldName: string ) {
-	_paq.push( [ 'trackEvent', 'Form Field Restored', formName, formFieldName ] );
-}
-
 export function trackEvent( category: string, action: string, name: string | null = null, value: number | null = null ) {
 	const event: Array<string | number> = [ 'trackEvent', category, action ];
 
