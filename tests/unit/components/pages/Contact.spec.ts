@@ -1,15 +1,21 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import Contact from '@src/components/pages/Contact.vue';
 import type { ContactInitialFormData } from '@src/components/pages/contact/ContactInitialFormData';
 import { contactFormValidationPatterns } from '@test/data/validation';
 import { errorSummaryItemIsFunctional } from '@test/unit/utils/errorSummaryItemIsFunctional';
+import { FormTracker } from '@src/util/FormTracker';
 
 // This is so the error summary scrollIntoView doesn't throw errors
 const errorSummaryScrollElement = { scrollIntoView: () => {} };
 Object.defineProperty( document, 'getElementById', { writable: true, configurable: true, value: () => errorSummaryScrollElement } );
 
 describe( 'Contact.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+	} );
 
 	const getWrapper = ( initialFormData: ContactInitialFormData = null, errors: Record<string, string> = null ): VueWrapper<any> => {
 
@@ -31,7 +37,7 @@ describe( 'Contact.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker,
 				},
 			},
 			attachTo: document.body,
@@ -184,7 +190,7 @@ describe( 'Contact.vue', () => {
 					$t: translateMock,
 				},
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker,
 				},
 			},
 			attachTo: document.body,
@@ -194,5 +200,22 @@ describe( 'Contact.vue', () => {
 		expect( wrapper.find( 'p' ).text() ).toBe( 'contact_form_disabled' );
 		expect( wrapper.find( 'h1' ).text() ).toBe( 'contact_form_title' );
 		expect( translateMock ).toHaveBeenCalledWith( 'contact_form_disabled', { contactEmail } );
+	} );
+
+	it( 'Tracks the form submission', async () => {
+		const wrapper = getWrapper();
+
+		const form = wrapper.find<HTMLFormElement>( '#laika-contact' );
+		form.element.submit = vi.fn();
+
+		await wrapper.find( '#donationNumber' ).setValue( '424242' );
+		await wrapper.find( '#email' ).setValue( 'joe@dolan.com' );
+		await wrapper.find( '#topic' ).setValue( 'category_1' );
+		await wrapper.find( '#subject' ).setValue( 'Oh me oh my you make me sigh' );
+		await wrapper.find( '#messageBody' ).setValue( 'Oh me oh my you make me sigh' );
+
+		await form.trigger( 'submit' );
+
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'contact form' );
 	} );
 } );

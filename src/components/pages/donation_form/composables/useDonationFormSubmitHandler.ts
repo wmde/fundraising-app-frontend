@@ -3,6 +3,7 @@ import { action } from '@src/store/util';
 import { waitForServerValidationToFinish } from '@src/util/wait_for_server_validation';
 import { computed, ComputedRef, ref, Ref, watch } from 'vue';
 import { Validity } from '@src/view_models/Validity';
+import { FormTracker } from '@src/util/FormTracker';
 
 type ReturnType = {
 	submit: () => Promise<void>;
@@ -15,6 +16,7 @@ export function useDonationFormSubmitHandler(
 	isDirectDebit: ComputedRef<boolean>,
 	validateAddressUrl: string,
 	validateEmailUrl: string,
+	formTracker: FormTracker
 ): ReturnType {
 	const submitValuesForm = ref<HTMLFormElement>();
 	const bankDataIsValid = ref<boolean>( true );
@@ -55,6 +57,8 @@ export function useDonationFormSubmitHandler(
 		if ( !addressDataIsValid.value || !bankDataIsValid.value || !paymentDataIsValid.value ) {
 			return;
 		}
+
+		formTracker.trackFormSubmit( 'donation form' );
 
 		submitValuesForm.value.submit();
 	};

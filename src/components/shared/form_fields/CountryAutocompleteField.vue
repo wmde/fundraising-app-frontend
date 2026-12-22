@@ -61,7 +61,7 @@ import { updateAutocompleteScrollPosition } from '@src/components/shared/form_fi
 import { useAriaDescribedby } from '@src/components/shared/composables/useAriaDescribedby';
 import { autoscrollMaxWidth, useAutocompleteScrollIntoViewOnFocus } from '@src/components/shared/form_fields/useAutocompleteScrollIntoViewOnFocus';
 import FieldContainer from '@src/components/patterns/FieldContainer.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 enum InteractionState {
 	Typing,
@@ -81,7 +81,7 @@ interface Props {
 
 const props = defineProps<Props>();
 const emit = defineEmits( [ 'initialised', 'field-changed', 'update:modelValue' ] );
-const trackFieldInteraction = inject<trackFieldInteractionType>( 'trackFieldInteraction' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const { country, countryName } = useCountryInput( props.modelValue, props.countries, emit as ( event: string, value: any ) => void );
 const { filteredCountries, groupSeparatorIndex } = useFilteredCountries( props.countries, countryName );
@@ -108,7 +108,7 @@ const isFirstFocusOnDefaultValue = (): boolean => {
 };
 
 const onFocus = ( event: Event ) => {
-	trackFieldInteraction( 'country', 'focus' );
+	formTracker.trackFieldEntered( 'country' );
 	if ( isFirstFocusOnDefaultValue() ) {
 		countryName.value = '';
 	}

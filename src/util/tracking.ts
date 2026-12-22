@@ -6,30 +6,18 @@ interface MatomoLoggable {
 	push( eventData: Array<any> ): void;
 }
 
-export type trackFieldInteractionType = ( fieldName: string, eventType: string ) => void;
+export function trackEvent( category: string, action: string, name: string | null = null, value: number | null = null ) {
+	const event: Array<string | number> = [ 'trackEvent', category, action ];
 
-export function trackDynamicForm() {
-	_paq.push( [ 'FormAnalytics::scanForForms' ] );
-}
+	if ( name ) {
+		event.push( name );
+	}
 
-export function trackFormSubmission( formElement: HTMLFormElement ) {
-	_paq.push( [ 'FormAnalytics::trackFormSubmit', formElement ] );
-}
+	if ( value ) {
+		event.push( value );
+	}
 
-export function trackFormFieldRestored( formName: string, formFieldName: string ) {
-	_paq.push( [ 'trackEvent', 'Form Field Restored', formName, formFieldName ] );
-}
-
-export function trackFormValidationErrors( formName: string, formFieldName: string ) {
-	_paq.push( [ 'trackEvent', 'Form Field Invalid', formName, formFieldName ] );
-}
-
-export function trackEvent( eventName: string, category: string, action: string ) {
-	_paq.push( [ 'trackEvent', eventName, category, action ] );
-}
-
-export function trackFieldInteraction( fieldName: string, eventType: string ) {
-	_paq.push( [ 'trackEvent', 'field-interaction', fieldName, eventType ] );
+	_paq.push( event );
 }
 
 export function trackGoal( goalID: number, amount?: number ) {

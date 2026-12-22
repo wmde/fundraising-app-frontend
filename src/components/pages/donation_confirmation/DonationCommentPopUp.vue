@@ -1,5 +1,5 @@
 <template>
-	<form class="donation-comment" name="donation-comment" v-on:submit.prevent="postComment" method="post" ref="commentForm">
+	<form class="donation-comment" name="donation-comment" v-on:submit.prevent="postComment" method="post">
 		<input type="hidden" name="donationId" :value="donation.id"/>
 		<input type="hidden" name="updateToken" :value="donation.updateToken">
 		<div v-if="commentHasBeenSubmitted">
@@ -20,6 +20,7 @@
 				:is-visible="commentErrored"
 				:items="[
 					{
+						fieldName: 'comment',
 						validity: commentErrored ? Validity.INVALID : Validity.VALID,
 						message: $t( commentError ),
 						focusElement: 'comment',
@@ -77,8 +78,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, nextTick, onMounted, ref, watch } from 'vue';
-import { trackDynamicForm, trackFormSubmission } from '@src/util/tracking';
+import { computed, inject, nextTick, ref, watch } from 'vue';
 import type { Donation } from '@src/view_models/Donation';
 import FormButton from '@src/components/shared/form_elements/FormButton.vue';
 import TextField from '@src/components/shared/form_fields/TextField.vue';
@@ -86,6 +86,7 @@ import CheckboxField from '@src/components/shared/form_fields/CheckboxField.vue'
 import type { CommentResource } from '@src/api/CommentResource';
 import ErrorSummary from '@src/components/shared/ErrorSummary.vue';
 import { Validity } from '@src/view_models/Validity';
+import { FormTracker } from '@src/util/FormTracker';
 
 enum CommentErrorTypes {
 	Empty,
@@ -101,7 +102,7 @@ const props = defineProps<Props>();
 const emit = defineEmits( [ 'disable-comment-link', 'close' ] );
 const commentResource = inject<CommentResource>( 'commentResource' );
 
-const commentForm = ref<HTMLFormElement>( null );
+const formTracker = inject<FormTracker>( 'formTracker' );
 const comment = ref<string>( '' );
 const commentIsPublic = ref<boolean>( false );
 const commentHasPublicAuthorName = ref<boolean>( false );
@@ -114,7 +115,7 @@ const serverError = ref<string>( '' );
 const showPublishAuthor = computed<boolean>( () => props.addressType !== 'anonym' );
 
 const postComment = async (): Promise<void> => {
-	trackFormSubmission( commentForm.value );
+	formTracker.trackFormSubmit( 'donation comment form' );
 	commentErrored.value = false;
 
 	if ( comment.value === '' ) {
@@ -141,8 +142,6 @@ const postComment = async (): Promise<void> => {
 		serverError.value = message;
 	} );
 };
-
-onMounted( trackDynamicForm );
 
 const commentError = computed<string>( () => {
 	if ( commentErrorType.value === CommentErrorTypes.Empty ) {

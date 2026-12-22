@@ -120,72 +120,84 @@
 					:is-visible="showErrorSummary"
 					:items="[
 						{
+							fieldName: 'interval',
 							validity: store.state.membership_fee.validity.interval,
 							message: $t( 'error_summary_interval' ),
 							focusElement: 'interval-0',
 							scrollElement: 'payment-form-interval',
 						},
 						{
+							fieldName: 'fee',
 							validity: store.state.membership_fee.validity.fee,
 							message: $t( 'error_summary_amount' ),
 							focusElement: 'amount-500',
 							scrollElement: 'payment-form-amount',
 						},
 						{
+							fieldName: 'iban',
 							validity: store.state.bankdata.validity.iban,
 							message: $t( 'donation_form_payment_iban_error' ),
 							focusElement: 'iban',
 							scrollElement: 'payment-form-iban',
 						},
 						{
+							fieldName: 'salutation',
 							validity: store.state.membership_address.validity.salutation,
 							message: $t( 'donation_form_salutation_error' ),
 							focusElement: 'salutation-0',
 							scrollElement: 'address-form-salutation',
 						},
 						{
+							fieldName: 'firstName',
 							validity: store.state.membership_address.validity.firstName,
 							message: $t( 'donation_form_firstname_error' ),
 							focusElement: 'first-name',
 							scrollElement: 'address-form-first-name',
 						},
 						{
+							fieldName: 'lastName',
 							validity: store.state.membership_address.validity.lastName,
 							message: $t( 'donation_form_lastname_error' ),
 							focusElement: 'last-name',
 							scrollElement: 'address-form-last-name',
 						},
 						{
+							fieldName: 'street',
 							validity: store.state.membership_address.validity.street,
 							message: $t( 'donation_form_street_error' ),
 							focusElement: 'street',
 							scrollElement: 'address-form-street',
 						},
 						{
+							fieldName: 'postcode',
 							validity: store.state.membership_address.validity.postcode,
 							message: $t( 'donation_form_zip_error' ),
 							focusElement: 'post-code',
 							scrollElement: 'address-form-post-code',
 						},
 						{
+							fieldName: 'city',
 							validity: store.state.membership_address.validity.city,
 							message: $t( 'donation_form_city_error' ),
 							focusElement: 'city',
 							scrollElement: 'address-form-city',
 						},
 						{
+							fieldName: 'country',
 							validity: store.state.membership_address.validity.country,
 							message: $t( 'donation_form_country_error' ),
 							focusElement: 'country',
 							scrollElement: 'address-form-country',
 						},
 						{
+							fieldName: 'date',
 							validity: store.state.membership_address.validity.date,
 							message: $t( 'membership_form_birth_date_error' ),
 							focusElement: 'date',
 							scrollElement: 'address-form-date-of-birth',
 						},
 						{
+							fieldName: 'email',
 							validity: store.state.membership_address.validity.email,
 							message: $t( 'donation_form_email_error' ),
 							focusElement: 'email',
@@ -234,8 +246,7 @@
 					:salutations="salutations"
 					:address-validation-patterns="addressValidationPatterns"
 					:date-of-birth-validation-pattern="dateOfBirthValidationPattern"
-					ref="addressFieldsRef">
-				</AddressFields>
+				/>
 			</template>
 		</ContentCard>
 
@@ -288,7 +299,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, inject } from 'vue';
 import type { Country } from '@src/view_models/Country';
 import type { CampaignValues } from '@src/view_models/CampaignValues';
 import type { AddressValidation } from '@src/view_models/Validation';
@@ -305,7 +316,6 @@ import { useMembershipTypeModel } from '@src/components/pages/membership_form/us
 import { MembershipTypeModel } from '@src/view_models/MembershipTypeModel';
 import { AddressTypeModel } from '@src/view_models/AddressTypeModel';
 import { useMembershipFormSubmitHandler } from '@src/components/pages/membership_form/useMembershipFormSubmitHandler';
-import { trackFormSubmission } from '@src/util/tracking';
 import AddressFields from '@src/components/pages/membership_form/Address.vue';
 import FormButton from '@src/components/shared/form_elements/FormButton.vue';
 import SubmitValues from '@src/components/pages/membership_form/SubmitValues.vue';
@@ -321,6 +331,7 @@ import GlobeIcon from '@src/components/shared/icons/GlobeIcon.vue';
 import BooksIcon from '@src/components/shared/icons/BooksIcon.vue';
 import ShieldIcon from '@src/components/shared/icons/ShieldIcon.vue';
 import SoftwareTechnologyIcon from '@src/components/shared/icons/SoftwareTechnologyIcon.vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	validateAddressUrl: string;
@@ -343,7 +354,7 @@ interface Props {
 const props = defineProps<Props>();
 const store = useStore();
 
-const addressFieldsRef = ref<HTMLFormElement>();
+const formTracker = inject<FormTracker>( 'formTracker' );
 const { disabledAddressTypes, addressType, setAddressType, addressSummary } = useAddressTypeFunctions( store );
 const { bankDataSummary } = useMembershipBankDataSummary( store );
 const { paymentSummary } = useMembershipPaymentFunctions( store );
@@ -354,7 +365,7 @@ const disabledMembershipTypes = computed(
 	}
 );
 const trackAddressForm = () => {
-	trackFormSubmission( addressFieldsRef.value );
+	formTracker.trackFormSubmit( 'membership form' );
 };
 const isDirectDebitPayment = computed( (): boolean => store.state.membership_fee.values.type === 'BEZ' );
 

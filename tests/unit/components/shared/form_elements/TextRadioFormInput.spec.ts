@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import TextRadioFormInput from '@src/components/shared/form_elements/TextRadioFormInput.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'TextRadioFormInput.vue', () => {
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = (): VueWrapper<any> => {
@@ -27,7 +27,7 @@ describe( 'TextRadioFormInput.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -96,7 +96,7 @@ describe( 'TextRadioFormInput.vue', () => {
 
 			await wrapper.find<HTMLInputElement>( 'input' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'input', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'input' );
 		} );
 	} );
 

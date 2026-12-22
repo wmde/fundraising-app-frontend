@@ -17,18 +17,21 @@
 					:is-visible="showErrorSummary"
 					:items="[
 						{
+							fieldName: 'custom amount',
 							validity: isFeeValid ? Validity.VALID : Validity.INVALID,
 							message: $t( 'error_summary_amount' ),
 							focusElement: 'custom-amount',
 							scrollElement: 'upgrade-form-custom-amount',
 						},
 						{
+							fieldName: 'member name',
 							validity: isMemberNameValid ? Validity.VALID : Validity.INVALID,
 							message: $t('membership_fee_upgrade_member_name_error_message'),
 							focusElement: 'member-name',
 							scrollElement: 'upgrade-form-member-name',
 						},
 						{
+							fieldName: 'iban',
 							validity: isIbanValid ? Validity.VALID : Validity.INVALID,
 							message: $t('donation_form_payment_iban_error'),
 							focusElement: 'iban',
@@ -132,6 +135,7 @@ import FeeAlreadyChangedMessage from '@src/components/pages/membership_fee_chang
 import SuccessMessage from '@src/components/pages/membership_fee_change/SuccessMessage.vue';
 import SuggestedAmountField from '@src/components/shared/form_fields/SuggestedAmountField.vue';
 import InactiveMessage from '@src/components/pages/membership_fee_change/InactiveMessage.vue';
+import { FormTracker } from '@src/util/FormTracker';
 
 interface Props {
 	uuid: string;
@@ -144,6 +148,7 @@ const props = defineProps<Props>();
 const { t } = useI18n();
 const bankValidationResource = inject<BankValidationResource>( 'bankValidationResource' );
 const membershipFeeChangeResource = inject<MembershipFeeChangeResource>( 'membershipFeeChangeResource' );
+const formTracker = inject<FormTracker>( 'formTracker' );
 
 const newFee = ref<number>( props.suggestedAmountInCents );
 const isFeeValid = ref<boolean>( true );
@@ -257,6 +262,8 @@ const validateAndSubmit = async (): Promise<void> => {
 		isValidating.value = false;
 		return;
 	}
+
+	formTracker.trackFormSubmit( 'membership fee change form' );
 
 	membershipFeeChangeResource.put( newFeeChangeRequest() ).then( ( response: FeeChangeResponse ) => {
 		isValidating.value = false;

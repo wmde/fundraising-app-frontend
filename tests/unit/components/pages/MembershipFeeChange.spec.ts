@@ -4,6 +4,7 @@ import MembershipFeeChange from '@src/components/pages/MembershipFeeChange.vue';
 import { newSucceedingBankValidationResource } from '@test/unit/TestDoubles/SucceedingBankValidationResource';
 import type { BankValidationResource } from '@src/api/BankValidationResource';
 import { newFailingBankValidationResource } from '@test/unit/TestDoubles/FailingBankValidationResource';
+import { FormTracker } from '@src/util/FormTracker';
 
 const uuid = '28178402-56ef-4977-87d9-c681c29bb823';
 const currentAmountInCents = 1000;
@@ -11,6 +12,12 @@ const suggestedAmountInCents = 1600;
 const currentInterval = 3;
 
 describe( 'MembershipFeeChange.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+	} );
+
 	const getWrapper = ( bankValidationResource: BankValidationResource = null ): VueWrapper<any> => {
 		return mount( MembershipFeeChange, {
 			props: {
@@ -24,7 +31,7 @@ describe( 'MembershipFeeChange.vue', () => {
 				provide: {
 					bankValidationResource: bankValidationResource ?? newSucceedingBankValidationResource(),
 					membershipFeeChangeResource: { put: () => Promise.resolve( { status: 'OK' } ) },
-					trackFieldInteraction: vi.fn(),
+					formTracker,
 				},
 				mocks: {
 					$n: ( n: number, format: string ) => `${n}-${format}`,
@@ -136,6 +143,15 @@ describe( 'MembershipFeeChange.vue', () => {
 		expect( wrapper.text() ).not.toContain( 'membership_fee_upgrade_error_page_headline' );
 		expect( wrapper.text() ).not.toContain( 'membership_fee_upgrade_returning_page_headline' );
 		expect( wrapper.text() ).toContain( 'membership_fee_upgrade_confirmation_headline' );
+	} );
+
+	it( 'tracks the form submit', async () => {
+		const wrapper = getWrapper();
+
+		await wrapper.find( '#member-name' ).setValue( 'valid example name' );
+		await wrapper.find( 'form' ).trigger( 'submit' );
+
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership fee change form' );
 	} );
 
 } );

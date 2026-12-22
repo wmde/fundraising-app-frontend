@@ -16,6 +16,7 @@ import { action } from '@src/store/util';
 import { addressTypeFromName } from '@src/view_models/AddressTypeModel';
 import { Validity } from '@src/view_models/Validity';
 import { ApiCityAutocompleteResource } from '@src/api/CityAutocompleteResource';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 const PAGE_IDENTIFIER = 'membership-application-confirmation';
 const LOCAL_STORAGE_DELETION_NAMESPACES = [ 'donation_form', 'membership_application' ];
@@ -75,6 +76,6 @@ store.dispatch(
 		} );
 	app.use( store );
 	app.provide( 'cityAutocompleteResource', new ApiCityAutocompleteResource() );
+	app.provide( 'formTracker', new MatomoFormTracker( 'membership confirmation page' ) );
 	app.mount( '#app' );
-}
-);
+} );

@@ -21,6 +21,7 @@ import { ApiCityAutocompleteResource } from '@src/api/CityAutocompleteResource';
 import { createFeatureFetcher } from '@src/util/FeatureFetcher';
 import { ApiStreetAutocompleteResource } from '@src/api/StreetAutocompleteResource';
 import { ApiBankValidationResource } from '@src/api/BankValidationResource';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 interface DonationFormModel {
 	initialFormValues: any;
@@ -43,7 +44,8 @@ const pageData = new PageDataInitializer<DonationFormModel>( '#appdata' );
 const dataPersister = createDataPersister( new LocalStorageRepository(), FORM_NAMESPACE, pageData.applicationVars.userDataKey );
 const featureFetcher = createFeatureFetcher( pageData.selectedBuckets, pageData.activeFeatures );
 const campaignParameters = new CampaignParameters( new URLSearchParams( window.location.search ) );
-const store = createStore( [ dataPersister.getPlugin( persistenceItems ), createTrackFormErrorsPlugin( FORM_NAMESPACE ) ] );
+const formTracker = new MatomoFormTracker( 'donation page' );
+const store = createStore( [ dataPersister.getPlugin( persistenceItems ), createTrackFormErrorsPlugin( 'address', formTracker ) ] );
 
 dataPersister.initialize( persistenceItems ).then( () => {
 	Promise.all( [
@@ -108,6 +110,7 @@ dataPersister.initialize( persistenceItems ).then( () => {
 			pageData.applicationVars.urls.convertBankData
 		) );
 		app.provide( StoreKey, store );
+		app.provide( 'formTracker', formTracker );
 		app.use( store );
 		app.mount( '#app' );
 	} );

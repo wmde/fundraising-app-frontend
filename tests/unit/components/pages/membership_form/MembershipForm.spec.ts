@@ -18,6 +18,7 @@ import { Validity } from '@src/view_models/Validity';
 import axios from 'axios';
 import { errorSummaryItemIsFunctional } from '@test/unit/utils/errorSummaryItemIsFunctional';
 import { createFeatureToggle } from '@src/util/createFeatureToggle';
+import { FormTracker } from '@src/util/FormTracker';
 
 // This is so the error summary scrollIntoView doesn't throw errors
 const errorSummaryScrollElement = { scrollIntoView: () => {} };
@@ -47,6 +48,12 @@ const salutations: Salutation[] = [
 ];
 
 describe( 'MembershipForm.vue', () => {
+	let formTracker: FormTracker;
+
+	beforeEach( () => {
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+	} );
+
 	const getWrapper = ( store: Store<any> = createStore() ): { wrapper: VueWrapper<any>; store: Store<any> } => {
 		const wrapper = mount( MembershipForm, {
 			props: {
@@ -70,7 +77,7 @@ describe( 'MembershipForm.vue', () => {
 				plugins: [ store ],
 				provide: {
 					bankValidationResource: newSucceedingBankValidationResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker,
 				},
 			},
 			components: {
@@ -237,6 +244,7 @@ describe( 'MembershipForm.vue', () => {
 		await flushPromises();
 
 		expect( submitForm.element.submit ).toHaveBeenCalled();
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledWith( 'membership form' );
 	} );
 
 } );

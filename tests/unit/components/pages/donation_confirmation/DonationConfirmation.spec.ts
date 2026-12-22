@@ -43,7 +43,7 @@ describe( 'DonationConfirmation.vue', () => {
 				},
 				provide: {
 					commentResource: new FakeSucceedingCommentResource(),
-					trackFieldInteraction: vi.fn(),
+					formTracker: { trackFieldEntered: vi.fn() },
 				},
 			},
 		} );

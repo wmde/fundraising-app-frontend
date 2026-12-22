@@ -7,7 +7,6 @@ import { addressTypeFromName } from '@src/view_models/AddressTypeModel';
 import type { InitialPaymentValues } from '@src/view_models/Payment';
 import type { InitialBankAccountData } from '@src/view_models/BankAccount';
 import type { InitialMembershipFeeValues } from '@src/view_models/MembershipFee';
-import { trackFormFieldRestored } from '@src/util/tracking';
 import { MAILING_LIST_ADDRESS_PAGE } from '@src/config';
 import { ALLOWED_ADDRESS_TYPES } from '@src/store/membership_address/constants';
 
@@ -35,7 +34,6 @@ export const createInitialDonationAddressValues = ( dataPersister: DataPersister
 		const value = dataPersister.getValue( field );
 		if ( value ) {
 			addressPersistItems.push( { name: field, value: value, validity: Validity.RESTORED } );
-			trackFormFieldRestored( 'donation', field );
 		}
 	} );
 
@@ -90,7 +88,6 @@ export const createInitialMembershipAddressValues = ( dataPersister: DataPersist
 		const value = dataPersister.getValue( field );
 		if ( value ) {
 			addressPersistItems.push( { name: field, value: value, validity: Validity.RESTORED } );
-			trackFormFieldRestored( 'membership_application', field );
 		} else if ( initialFormValues.has( field ) ) {
 			// We consider all non-empty values from the backend valid because they come from the donation and were validated there
 			addressPersistItems.push( { name: field, value: initialFormValues.get( field ), validity: Validity.VALID } );

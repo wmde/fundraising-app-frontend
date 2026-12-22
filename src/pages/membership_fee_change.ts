@@ -8,6 +8,7 @@ import { createStore } from '@src/store/membership_store';
 import SideBar from '@src/components/pages/membership_fee_change/Sidebar.vue';
 import { ApiBankValidationResource } from '@src/api/BankValidationResource';
 import { ApiMembershipFeeChangeResource } from '@src/api/MembershipFeeChangeResource';
+import { MatomoFormTracker } from '@src/util/FormTracker';
 
 interface MembershipFeeChangeModel {
 	uuid: string;
@@ -53,4 +54,5 @@ app.provide( 'bankValidationResource', new ApiBankValidationResource(
 	pageData.applicationVars.urls.convertBankData
 ) );
 app.provide( 'membershipFeeChangeResource', new ApiMembershipFeeChangeResource( pageData.applicationVars.urls.putMembershipFeeChange ) );
+app.provide( 'formTracker', new MatomoFormTracker( 'membership fee change page' ) );
 app.mount( '#app' );

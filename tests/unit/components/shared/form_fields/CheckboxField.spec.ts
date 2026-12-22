@@ -14,7 +14,7 @@ describe( 'CheckboxField.vue', () => {
 			},
 			attachTo: document.body,
 			provide: {
-				trackFieldInteraction: vi.fn(),
+				formTracker: { trackFieldEntered: vi.fn() },
 			},
 		} );
 	};

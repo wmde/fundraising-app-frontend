@@ -147,11 +147,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from 'vue';
+import { computed, inject, nextTick, reactive, ref, watch } from 'vue';
 import { Helper } from '@src/store/util';
 import { Validity } from '@src/view_models/Validity';
 import type { ContactFormValidation } from '@src/view_models/Validation';
-import { trackFormSubmission } from '@src/util/tracking';
 import TextField from '@src/components/shared/form_fields/TextField.vue';
 import EmailField from '@src/components/shared/form_fields/EmailField.vue';
 import SelectField from '@src/components/shared/form_fields/SelectField.vue';
@@ -162,6 +161,7 @@ import ErrorSummary from '@src/components/shared/ErrorSummary.vue';
 import { useI18n } from 'vue-i18n';
 import type { ValidationSummaryItem } from '@src/Domain/Validation/ValidationSummaryItem';
 import ContentCard from '@src/components/patterns/ContentCard.vue';
+import { FormTracker } from '@src/util/FormTracker';
 import HoneyField from '@src/components/shared/form_fields/HoneyField.vue';
 
 defineOptions( {
@@ -185,6 +185,7 @@ const { t } = useI18n();
 
 const showServerErrorSummary = ref<boolean>( props.errors !== undefined );
 const showErrorSummary = ref<boolean>( false );
+const formTracker = inject<FormTracker>( 'formTracker' );
 // eslint-disable-next-line no-use-before-define
 const cancellationReasonReplacesSubject = computed( () => formData.topic.value === props.contactCategories.contact_topic_3 );
 const form = ref<HTMLFormElement>( null );
@@ -253,36 +254,42 @@ const formData = reactive<ContactFormData>( {
 
 const validationItems = computed<ValidationSummaryItem[]>( () => [
 	{
+		fieldName: formData.donationNumber.name,
 		validity: formData.donationNumber.validity,
 		message: t( 'contact_form_donation_number_error' ),
 		focusElement: 'donationNumber',
 		scrollElement: 'contact-form-donationNumber',
 	},
 	{
+		fieldName: formData.email.name,
 		validity: formData.email.validity,
 		message: t( 'contact_form_email_error' ),
 		focusElement: 'email',
 		scrollElement: 'address-form-email',
 	},
 	{
+		fieldName: formData.topic.name,
 		validity: formData.topic.validity,
 		message: t( 'contact_form_topic_error' ),
 		focusElement: 'topic',
 		scrollElement: 'contact-form-topic',
 	},
 	{
+		fieldName: formData.subject.name,
 		validity: formData.subject.validity,
 		message: t( 'contact_form_subject_error' ),
 		focusElement: 'subject',
 		scrollElement: 'contact-form-subject',
 	},
 	{
+		fieldName: formData.cancellationReason.name,
 		validity: formData.cancellationReason.validity,
 		message: t( 'contact_form_reason_error' ),
 		focusElement: 'cancellationReason',
 		scrollElement: 'contact-form-cancellation-reason',
 	},
 	{
+		fieldName: formData.comment.name,
 		validity: formData.comment.validity,
 		message: t( 'contact_form_body_error' ),
 		focusElement: 'messageBody',
@@ -306,7 +313,7 @@ const submit = async (): Promise<void> => {
 		}
 	} );
 	if ( isValid ) {
-		trackFormSubmission( form.value );
+		formTracker.trackFormSubmit( 'contact form' );
 		form.value.submit();
 	} else {
 		await nextTick();

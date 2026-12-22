@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import TextFormInput from '@src/components/shared/form_elements/TextFormInput.vue';
-import { trackFieldInteractionType } from '@src/util/tracking';
+import { FormTracker } from '@src/util/FormTracker';
 
 describe( 'TextFormInput.vue', () => {
-	let trackFieldInteraction: trackFieldInteractionType;
+	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		trackFieldInteraction = vi.fn();
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = (): VueWrapper<any> => {
@@ -25,7 +25,7 @@ describe( 'TextFormInput.vue', () => {
 			},
 			global: {
 				provide: {
-					trackFieldInteraction,
+					formTracker,
 				},
 			},
 		} );
@@ -96,7 +96,7 @@ describe( 'TextFormInput.vue', () => {
 
 			await wrapper.find<HTMLInputElement>( 'input' ).trigger( 'focus' );
 
-			expect( trackFieldInteraction ).toHaveBeenCalledWith( 'input', 'focus' );
+			expect( formTracker.trackFieldEntered ).toHaveBeenCalledWith( 'input' );
 		} );
 	} );
 
