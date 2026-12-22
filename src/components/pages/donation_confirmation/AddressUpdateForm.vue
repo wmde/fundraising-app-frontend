@@ -222,7 +222,7 @@ const submit = async (): Promise<void> => {
 		return;
 	}
 
-	formTracker.trackFormSubmit( 'donation address update' );
+	formTracker.trackFormSubmit( 'donation address update form' );
 
 	props.donorResource.put( getAddressData() ).then( ( addressData: Address ) => {
 		isValidating.value = false;

@@ -216,6 +216,6 @@ describe( 'Contact.vue', () => {
 
 		await form.trigger( 'submit' );
 
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'contact' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'contact form' );
 	} );
 } );

@@ -437,7 +437,7 @@ describe( 'DonationForm.vue', () => {
 		await vi.runAllTimersAsync();
 		await flushPromises();
 
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation form' );
 	} );
 
 	it( 'switching between payment types with empty iban should reset iban validity', async () => {

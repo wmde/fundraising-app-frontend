@@ -244,7 +244,7 @@ describe( 'MembershipForm.vue', () => {
 		await flushPromises();
 
 		expect( submitForm.element.submit ).toHaveBeenCalled();
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledWith( 'membership' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledWith( 'membership form' );
 	} );
 
 } );

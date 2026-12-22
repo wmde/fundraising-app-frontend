@@ -124,7 +124,7 @@ dataPersister.initialize( persistenceItems ).then( () => {
 			pageData.applicationVars.urls.validateIban,
 			pageData.applicationVars.urls.convertBankData
 		) );
-		app.provide( 'formTracker', new MatomoFormTracker( 'membership form' ) );
+		app.provide( 'formTracker', new MatomoFormTracker( 'membership page' ) );
 		app.use( store );
 		app.mount( '#app' );
 	} );

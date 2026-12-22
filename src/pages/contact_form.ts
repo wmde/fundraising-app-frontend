@@ -47,5 +47,5 @@ const app = createVueApp(
 	}
 );
 
-app.provide( 'formTracker', new MatomoFormTracker( 'contact form' ) );
+app.provide( 'formTracker', new MatomoFormTracker( 'contact page' ) );
 app.mount( '#app' );

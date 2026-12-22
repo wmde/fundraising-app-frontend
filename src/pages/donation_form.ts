@@ -109,7 +109,7 @@ dataPersister.initialize( persistenceItems ).then( () => {
 			pageData.applicationVars.urls.convertBankData
 		) );
 		app.provide( StoreKey, store );
-		app.provide( 'formTracker', new MatomoFormTracker( 'donation form' ) );
+		app.provide( 'formTracker', new MatomoFormTracker( 'donation page' ) );
 		app.use( store );
 		app.mount( '#app' );
 	} );

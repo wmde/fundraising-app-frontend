@@ -54,5 +54,5 @@ app.provide( 'bankValidationResource', new ApiBankValidationResource(
 	pageData.applicationVars.urls.convertBankData
 ) );
 app.provide( 'membershipFeeChangeResource', new ApiMembershipFeeChangeResource( pageData.applicationVars.urls.putMembershipFeeChange ) );
-app.provide( 'formTracker', new MatomoFormTracker( 'membership fee change' ) );
+app.provide( 'formTracker', new MatomoFormTracker( 'membership fee change page' ) );
 app.mount( '#app' );

@@ -269,7 +269,7 @@ const submit = async (): Promise<void> => {
 		return;
 	}
 
-	formTracker.trackFormSubmit( 'membership address update' );
+	formTracker.trackFormSubmit( 'membership address update form' );
 
 	props.membershipApplicantResource.put( getAddressData() ).then( ( addressData: MembershipAddress ) => {
 		isValidating.value = false;

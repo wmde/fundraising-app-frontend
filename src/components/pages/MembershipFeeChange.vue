@@ -263,7 +263,7 @@ const validateAndSubmit = async (): Promise<void> => {
 		return;
 	}
 
-	formTracker.trackFormSubmit( 'membership fee change' );
+	formTracker.trackFormSubmit( 'membership fee change form' );
 
 	membershipFeeChangeResource.put( newFeeChangeRequest() ).then( ( response: FeeChangeResponse ) => {
 		isValidating.value = false;

@@ -109,6 +109,6 @@ describe( 'DonationCommentPopUp.vue', () => {
 		await wrapper.find( '#comment' ).setValue( 'My super great comment' );
 		await wrapper.trigger( 'submit' );
 
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation comment' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'donation comment form' );
 	} );
 } );

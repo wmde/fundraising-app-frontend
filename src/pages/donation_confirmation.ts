@@ -94,6 +94,6 @@ store.dispatch(
 	app.use( store );
 	app.provide( 'cityAutocompleteResource', new ApiCityAutocompleteResource() );
 	app.provide( 'commentResource', new ApiCommentResource( pageData.applicationVars.urls.postComment ) );
-	app.provide( 'formTracker', new MatomoFormTracker( 'donation confirmation' ) );
+	app.provide( 'formTracker', new MatomoFormTracker( 'donation confirmation page' ) );
 	app.mount( '#app' );
 } );

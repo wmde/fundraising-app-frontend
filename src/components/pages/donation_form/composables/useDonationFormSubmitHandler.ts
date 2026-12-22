@@ -58,7 +58,7 @@ export function useDonationFormSubmitHandler(
 			return;
 		}
 
-		formTracker.trackFormSubmit( 'donation' );
+		formTracker.trackFormSubmit( 'donation form' );
 
 		submitValuesForm.value.submit();
 	};

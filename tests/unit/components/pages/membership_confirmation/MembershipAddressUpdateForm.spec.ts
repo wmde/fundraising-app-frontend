@@ -314,6 +314,6 @@ describe( 'MembershipAddressUpdateForm.vue', () => {
 
 		await wrapper.find( '#address-update-form' ).trigger( 'submit' );
 
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership address update' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership address update form' );
 	} );
 } );

@@ -313,7 +313,7 @@ const submit = async (): Promise<void> => {
 		}
 	} );
 	if ( isValid ) {
-		formTracker.trackFormSubmit( 'contact' );
+		formTracker.trackFormSubmit( 'contact form' );
 		form.value.submit();
 	} else {
 		await nextTick();

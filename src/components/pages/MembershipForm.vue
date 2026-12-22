@@ -365,7 +365,7 @@ const disabledMembershipTypes = computed(
 	}
 );
 const trackAddressForm = () => {
-	formTracker.trackFormSubmit( 'membership' );
+	formTracker.trackFormSubmit( 'membership form' );
 };
 const isDirectDebitPayment = computed( (): boolean => store.state.membership_fee.values.type === 'BEZ' );
 

@@ -115,7 +115,7 @@ const serverError = ref<string>( '' );
 const showPublishAuthor = computed<boolean>( () => props.addressType !== 'anonym' );
 
 const postComment = async (): Promise<void> => {
-	formTracker.trackFormSubmit( 'donation comment' );
+	formTracker.trackFormSubmit( 'donation comment form' );
 	commentErrored.value = false;
 
 	if ( comment.value === '' ) {

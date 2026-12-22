@@ -76,6 +76,6 @@ store.dispatch(
 		} );
 	app.use( store );
 	app.provide( 'cityAutocompleteResource', new ApiCityAutocompleteResource() );
-	app.provide( 'formTracker', new MatomoFormTracker( 'membership confirmation' ) );
+	app.provide( 'formTracker', new MatomoFormTracker( 'membership confirmation page' ) );
 	app.mount( '#app' );
 } );

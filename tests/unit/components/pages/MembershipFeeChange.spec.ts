@@ -151,7 +151,7 @@ describe( 'MembershipFeeChange.vue', () => {
 		await wrapper.find( '#member-name' ).setValue( 'valid example name' );
 		await wrapper.find( 'form' ).trigger( 'submit' );
 
-		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership fee change' );
+		expect( formTracker.trackFormSubmit ).toHaveBeenCalledExactlyOnceWith( 'membership fee change form' );
 	} );
 
 } );
