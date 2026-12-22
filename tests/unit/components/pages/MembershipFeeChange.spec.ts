@@ -15,7 +15,7 @@ describe( 'MembershipFeeChange.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
 	} );
 
 	const getWrapper = ( bankValidationResource: BankValidationResource = null ): VueWrapper<any> => {

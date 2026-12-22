@@ -14,7 +14,7 @@ describe( 'Contact.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
 	} );
 
 	const getWrapper = ( initialFormData: ContactInitialFormData = null, errors: Record<string, string> = null ): VueWrapper<any> => {
@@ -190,7 +190,7 @@ describe( 'Contact.vue', () => {
 					$t: translateMock,
 				},
 				provide: {
-					trackFieldInteraction: vi.fn(),
+					formTracker,
 				},
 			},
 			attachTo: document.body,

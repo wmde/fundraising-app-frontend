@@ -1,15 +1,8 @@
 import { MutationPayload, Store } from 'vuex';
-import { trackFormValidationErrors } from '@src/util/tracking';
 import { Validity } from '@src/view_models/Validity';
+import { FormTracker } from '@src/util/FormTracker';
 
-export const trackFormErrorPlugin = ( store: Store<any>, formName: string ) => {
-
-	const formNameToStoreNameLookUp: { [key: string]: string } = {
-		'donation_form': 'address',
-		'membership_application': 'membership_address',
-	};
-	const storeName = formNameToStoreNameLookUp[ formName ];
-
+export const trackFormErrorPlugin = ( store: Store<any>, storeName: string, formTracker: FormTracker ) => {
 	const trackedErrors = [];
 
 	store.subscribe( ( mutation: MutationPayload, mutatedState: any ) => {
@@ -32,14 +25,14 @@ export const trackFormErrorPlugin = ( store: Store<any>, formName: string ) => {
 		}
 
 		if ( mutatedState[ storeName ].validity[ currentFormFieldName ] === Validity.INVALID ) {
-			trackFormValidationErrors( formName, currentFormFieldName );
+			formTracker.trackFieldError( currentFormFieldName );
 			trackedErrors.push( currentFormFieldName );
 		}
 	} );
 };
 
-export function createTrackFormErrorsPlugin( formName: string ) {
+export function createTrackFormErrorsPlugin( storeName: string, formTracker: FormTracker ) {
 	return ( store: Store<any> ) => {
-		return trackFormErrorPlugin( store, formName );
+		return trackFormErrorPlugin( store, storeName, formTracker );
 	};
 }

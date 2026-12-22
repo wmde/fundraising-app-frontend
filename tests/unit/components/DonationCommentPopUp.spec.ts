@@ -13,7 +13,7 @@ describe( 'DonationCommentPopUp.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
 	} );
 
 	const getWrapper = ( isAnonymous: boolean, commentResource: CommentResource | null = null ): VueWrapper<any> => {

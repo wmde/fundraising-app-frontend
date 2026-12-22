@@ -35,7 +35,7 @@ describe( 'DonationForm.vue', () => {
 	beforeEach( () => {
 		global.window.scrollTo = vi.fn();
 		vi.useFakeTimers();
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: vi.fn(), trackSubmitErrors: vi.fn() };
 	} );
 
 	afterEach( () => {

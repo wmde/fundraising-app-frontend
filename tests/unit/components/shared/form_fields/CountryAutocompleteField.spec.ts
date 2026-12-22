@@ -10,7 +10,7 @@ describe( 'CountryAutocompleteField.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( modelValue: string = '', wasRestored: boolean = false ): VueWrapper<any> => {

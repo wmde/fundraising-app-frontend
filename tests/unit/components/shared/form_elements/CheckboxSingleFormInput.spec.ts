@@ -7,7 +7,7 @@ describe( 'CheckboxSingleFormInput.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: vi.fn(), trackFormSubmit: undefined, trackSubmitErrors: undefined };
+		formTracker = { trackFieldEntered: vi.fn(), trackFieldError: undefined, trackFormSubmit: undefined, trackSubmitErrors: undefined };
 	} );
 
 	const getWrapper = ( modelValue: boolean ): VueWrapper<any> => {

@@ -9,7 +9,7 @@ describe( 'ErrorSummary.vue', () => {
 	let formTracker: FormTracker;
 
 	beforeEach( () => {
-		formTracker = { trackFieldEntered: undefined, trackFormSubmit: undefined, trackSubmitErrors: vi.fn() };
+		formTracker = { trackFieldEntered: undefined, trackFieldError: undefined, trackFormSubmit: undefined, trackSubmitErrors: vi.fn() };
 	} );
 
 	afterEach( () => {
